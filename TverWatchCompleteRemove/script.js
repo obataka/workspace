@@ -5,9 +5,9 @@ $(function () {
     "相席食堂 【TVer限定配信　特典映像】TVerアワード特別賞　受賞コメント",
   ];
 
-  if ($("[class^='mypage-content-item_container__']").length > 0) {
+  if ($("[class^='EpisodeItem_container__']").length > 0) {
     // 動画単位のdivに付与されているclass
-    $("[class^='mypage-content-item_container__']").each(function () {
+    $("[class^='EpisodeItem_container__']").each(function () {
       var progressBar = $(this)
         .find("[class^='ProgressBar_progress__']")
         .get(0); // プログレスバーのclassを指定しオブジェクト取得
