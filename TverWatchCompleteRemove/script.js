@@ -5,15 +5,15 @@ $(function () {
     "相席食堂 【TVer限定配信　特典映像】TVerアワード特別賞　受賞コメント",
   ];
 
-  if ($("[class^='EpisodeColumn_root__']").length > 0) {
+  if ($("[class*='EpisodeCard_root__']").length > 0) {
     // 動画単位のdivに付与されているclass
-    $("[class^='EpisodeColumn_root__']").each(function () {
+    $("[class*='EpisodeCard_root__']").each(function () {
       var progressBar = $(this)
         .find("[class^='ProgressBar_progress__']")
         .get(0); // プログレスバーのclassを指定しオブジェクト取得
 
       if (progressBar && progressBar.style.width === "100%") {
-        $(this).closest('li').remove();
+        $(this).closest("li").remove();
       }
 
       var imageAlt = $(this).find(".thumbnail-img_img__b7iv5").get(0); // 除去したい視聴しても100%にならない動画のサムネイルオブジェクトを取得

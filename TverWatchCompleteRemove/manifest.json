@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Tver 視聴済み動画削除",
-  "version": "1.4",
+  "version": "1.5",
   "description": "Tverで視聴済みの動画を表示させないようにする",
   "permissions": ["activeTab", "scripting"],
   "background": {
