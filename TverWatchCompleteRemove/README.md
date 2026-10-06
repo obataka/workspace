@@ -2,5 +2,6 @@
 
 拡張機能のパッケージ化
 ```
-zip -r TverWatchCompleteRemove.zip .
+rm -f TverWatchCompleteRemove.zip
+zip -r TverWatchCompleteRemove.zip . -x ".DS_Store" ".planning/*" ".git/*"
 ```
