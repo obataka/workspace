@@ -8,17 +8,18 @@ $(function () {
   if ($("[class*='EpisodeCard_root__']").length > 0) {
     // 動画単位のdivに付与されているclass
     $("[class*='EpisodeCard_root__']").each(function () {
-      var progressBar = $(this)
-        .find("[class^='ProgressBar_progress__']")
-        .get(0); // プログレスバーのclassを指定しオブジェクト取得
+      // 進捗バー本体（Thumbnail部品の <span style="width:N%">）。Progressbar_/Track_ には一致させない
+      var progressBar = $(this).find("[class*='Thumbnail_progress__']").get(0);
 
-      if (progressBar && progressBar.style.width === "100%") {
+      if (progressBar && parseFloat(progressBar.style.width) >= 100) {
         $(this).closest("li").remove();
+        return; // 削除済みなので次のカードへ
       }
 
-      var imageAlt = $(this).find(".thumbnail-img_img__b7iv5").get(0); // 除去したい視聴しても100%にならない動画のサムネイルオブジェクトを取得
+      // ハッシュ付きclassに依存しないよう img[alt] で取得（視聴しても100%にならない動画の除外用）
+      var imageAlt = $(this).find("img[alt]").get(0);
       if (imageAlt && targetTitles.includes(imageAlt.alt)) {
-        $(this).remove();
+        $(this).closest("li").remove();
       }
     });
   }
