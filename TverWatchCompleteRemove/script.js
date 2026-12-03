@@ -10,11 +10,13 @@ $(function () {
   // 通信が遅い場合でも、この時間を超えたら途中でも表示する（遅れて届いた分は後段の監視で消す）
   var MAX_WAIT_MS = 30000;
   var CARD_SELECTOR = "[class*='EpisodeCard_root__'], [class*='ContentCard_root__']";
-  // マイページの main 直下: 一覧（MyPageSections_root__）、取得中だけ出る読み込み中の表示（MyPageSections_floor__）、
-  // 末尾の監視要素（空の div。画面に入ると TVer が次ページを取得する）の順に並ぶ
-  var MAIN = "[class*='AppLayout_main__']";
-  var LOADING_SELECTOR = MAIN + " > [class*='MyPageSections_floor__']";
-  var SENTINEL_SELECTOR = MAIN + " > div:last-child:empty";
+  // マイページの一覧は、同じ親の下に「一覧の floor（MyPageFloorSections_floor__）」「取得中だけ出る floor（カードの仮表示
+  // ContentCardSkeleton_root__ を含む）」「末尾の監視要素（空の div。画面に入ると TVer が次ページを取得する）」の順に並ぶ。
+  // この親までの階層は TVer の改修で変わったことがあるため、floor を直下に持つ要素を起点にして深さに依存しない
+  var LOADING_SELECTOR = "[class*='FloorSections_floor__']:has([class*='CardSkeleton_root__'])";
+  var SENTINEL_SELECTOR = ":has(> [class*='FloorSections_floor__']) > div:last-child:empty";
+  // アイコンを押した画面。TVer は画面移動でページを読み込み直さないため、移動を URL の変化で検知して処理を止める
+  var START_URL = location.href;
   var INITIAL_ATTR = "data-tver-watch-initial";
   var SPINNER_ID = "tver-watch-spinner";
 
@@ -43,11 +45,18 @@ $(function () {
   function watchLateItems() {
     if (window.__tverWatchRemoverObserver) return;
     var scheduled = false;
-    window.__tverWatchRemoverObserver = new MutationObserver(function () {
+    var observer = window.__tverWatchRemoverObserver = new MutationObserver(function () {
       if (scheduled) return;
       scheduled = true;
       requestAnimationFrame(function () {
         scheduled = false;
+        // 画面を移動したら監視を止める。残すと、戻ったときに取得中の目隠しが無いまま「削除→一覧が縮む→次ページ取得」が繰り返され、
+        // 移動先の画面のカードまで消してしまう。もう一度アイコンを押せば、取得の流れから改めて始まる
+        if (location.href !== START_URL) {
+          observer.disconnect();
+          window.__tverWatchRemoverObserver = null;
+          return;
+        }
         removeWatched();
       });
     });
@@ -84,14 +93,16 @@ $(function () {
         return node.nodeType === 1 && ($(node).is(CARD_SELECTOR) || $(node).find(CARD_SELECTOR).length > 0);
       });
     });
-    if (cardAdded || $(LOADING_SELECTOR).length > 0) restartSettleTimer();
+    // 取得中に画面を移動したら、待たずに終える
+    if (location.href !== START_URL) finish();
+    else if (cardAdded || document.querySelector(LOADING_SELECTOR)) restartSettleTimer();
   });
 
   function restartSettleTimer() {
     clearTimeout(settleTimer);
     settleTimer = setTimeout(function () {
       // 読み込み中の表示が残っていれば、まだ取得の途中
-      if ($(LOADING_SELECTOR).length > 0) restartSettleTimer();
+      if (document.querySelector(LOADING_SELECTOR)) restartSettleTimer();
       else finish();
     }, SETTLE_MS);
   }
@@ -100,13 +111,14 @@ $(function () {
     clearTimeout(settleTimer);
     clearTimeout(maxTimer);
     loadingObserver.disconnect();
+    var stayed = location.href === START_URL;
     // 消してから表示する。視聴済みが一度も描画されないようにするための順序
-    removeWatched();
+    if (stayed) removeWatched();
     spinner.remove();
     loadingStyle.remove();
     $("[" + INITIAL_ATTR + "]").removeAttr(INITIAL_ATTR);
     window.__tverWatchRemoverLoading = false;
-    watchLateItems();
+    if (stayed) watchLateItems();
   }
 
   loadingObserver.observe(document.body, { childList: true, subtree: true });
