@@ -18,7 +18,7 @@ cd youtube-summary-ext && node .claude/verify.mjs
 | S1-1 | Chrome の表示言語を英語にして読み込む | 管理画面の名前・説明・アイコンが英語版で出る |
 | S1-2 | 表示言語を日本語にして再起動 | 日本語で出る |
 | S1-3 | `store/`・`PRIVACY.md`・`icons/` を見る | 掲載に必要な提出物が揃っている（spec SC-007） |
-| Q1 | 拡張機能の詳細画面で「サイトへのアクセス」を見る | YouTube と generativelanguage.googleapis.com の2つだけ（SC-002） |
+| Q1 | 拡張機能の詳細画面で「サイトへのアクセス」を見る。あわせて「エラー」欄を見る | YouTube と generativelanguage.googleapis.com の2つだけ（SC-002）。エラー欄に `could not restrict storage access` が無い（無ければ storage.local の setAccessLevel が効いている） |
 | Q0 | Q2〜Q4 を、キーを持っていない状態から時間を計って通す（AI Studio でのキー作成を含む） | 最初の要約の表示まで5分以内（spec SC-001） |
 | Q2 | キー未設定で動画を右クリック → 要約 | 小窓に未設定の案内と「設定を開く」。押すと設定ページが開く |
 | Q2b | 設定ページで、でたらめなキーを入れてテスト | 「キーが無効」（無効キーの実際のステータスをメモし、research R3 の未確認を閉じる） |

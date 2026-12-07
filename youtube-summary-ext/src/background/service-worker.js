@@ -14,7 +14,12 @@ const PLAYER_PAGE_PATTERNS = ["https://www.youtube.com/watch*", "https://www.you
 const VIDEO_LINK_PATTERNS = [...PLAYER_PAGE_PATTERNS, "https://youtu.be/*"];
 
 // API キーをコンテンツスクリプト（youtube.com 上の信頼されない文脈）から読めないようにする。
-chrome.storage.local.setAccessLevel({ accessLevel: "TRUSTED_CONTEXTS" }).catch((e) => console.warn("[yt-summary] could not restrict storage access", e));
+// storage.local で setAccessLevel が使えるかは実機で確かめていない（quickstart Q1 でエラー欄を見る）。使えない場合も service worker の起動を止めない。
+try {
+  Promise.resolve(chrome.storage.local.setAccessLevel?.({ accessLevel: "TRUSTED_CONTEXTS" })).catch((e) => console.warn("[yt-summary] could not restrict storage access", e));
+} catch (e) {
+  console.warn("[yt-summary] could not restrict storage access", e);
+}
 
 const settings = createSettings(
   {
