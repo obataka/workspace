@@ -28,6 +28,7 @@
   .close:hover { opacity: .6; }
   .status { opacity: .8; }
   .error { color: #c62828; white-space: pre-wrap; }
+  .action { margin-top: 8px; padding: 4px 10px; border: 1px solid currentColor; border-radius: 6px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
   @media (prefers-color-scheme: dark) { .error { color: #ff8a80; } }
   ul { margin: 0 0 8px; padding-left: 1.2em; }
   details summary { cursor: pointer; opacity: .85; }
@@ -106,6 +107,13 @@
       body.append(el("div", "status", t("overlayRunning")));
     } else if (state.phase === "error") {
       body.append(el("div", "error", state.message ?? t("errorUnknown")));
+      if (state.action === "open-options") {
+        // キーが未設定・無効のとき、設定ページへ1クリックで移れるようにする（spec FR-013）。設定ページはコンテンツスクリプトから直接は開けないので、youtube.js 経由で依頼する。
+        const button = el("button", "action", t("overlayOpenOptions"));
+        button.type = "button";
+        button.addEventListener("click", () => globalThis.__ytSummary.openOptions());
+        body.append(button);
+      }
     } else if (state.phase === "done" && state.result?.kind === "split") {
       const list = el("ul");
       state.result.summaryLines.forEach((line) => list.append(el("li", undefined, line)));

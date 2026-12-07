@@ -46,5 +46,9 @@
   },
   "errorUnknown": {
     "message": "An error occurred."
+  },
+  "overlayOpenOptions": {
+    "message": "Open settings",
+    "description": "Button in the popup that opens the options page"
   }
 }

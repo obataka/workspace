@@ -76,3 +76,35 @@ test("INV-ST2-11: overlay.js は、外側クリック・Esc を拾うリスナ�
   assert.deepStrictEqual(documentListeners, ['"fullscreenchange"'], "document へのリスナーは、文字列リテラルの fullscreenchange の1つだけ（変数でイベント名を渡す書き方も拒否）");
   assert.ok(!/window\.addEventListener\(\s*["'](?!resize["'])/.test(source), "window へのリスナーは resize だけ");
 });
+
+test("INV-US2-11: error は code と action を保持し、指定が無ければ null。open で消える", () => {
+  const withAction = reduce(open(initialState(), "r1"), { type: "error", requestId: "r1", code: "NO_API_KEY", message: "m", action: "open-options" });
+  assert.strictEqual(withAction.code, "NO_API_KEY");
+  assert.strictEqual(withAction.action, "open-options");
+  const plainError = reduce(open(initialState(), "r2"), { type: "error", requestId: "r2", message: "m" });
+  assert.strictEqual(plainError.code, null);
+  assert.strictEqual(plainError.action, null);
+  const reopened = open(withAction, "r3");
+  assert.strictEqual(reopened.code, null);
+  assert.strictEqual(reopened.action, null);
+});
+
+test("INV-US2-11: overlay.js は action が open-options のときだけ「設定を開く」ボタンを描き、押すと openOptions を呼ぶ（ソースの静的な確認）", () => {
+  const source = readFileSync(new URL("../src/content/overlay.js", import.meta.url), "utf8");
+  assert.ok(/state\.action === "open-options"/.test(source), "action で出し分ける");
+  assert.ok(source.includes('t("overlayOpenOptions")'), "ボタンの文言は辞書から引く");
+  assert.ok(/__ytSummary\.openOptions\(\)/.test(source), "押すと youtube.js の openOptions を呼ぶ");
+});
+
+test("INV-US2-11: youtube.js の openOptions は {type:'open-options'} を service worker へ送る", () => {
+  const sent = [];
+  const env = {
+    window: {},
+    document: { addEventListener() {} },
+    chrome: { runtime: { onMessage: { addListener() {} }, sendMessage: (m) => (sent.push(m), Promise.resolve()) } },
+    console,
+  };
+  const api = loadClassic(["src/content/youtube.js"], env);
+  api.openOptions();
+  assert.deepStrictEqual(plain(sent), [{ type: "open-options" }]);
+});
