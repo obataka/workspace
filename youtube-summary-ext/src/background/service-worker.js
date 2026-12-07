@@ -33,14 +33,14 @@ chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.removeAll(() => {
     chrome.contextMenus.create({
       id: MENU_LINK_ID,
-      title: "要約",
+      title: chrome.i18n.getMessage("menuSummarize"),
       contexts: ["link"],
       targetUrlPatterns: VIDEO_LINK_PATTERNS,
       documentUrlPatterns: ["https://www.youtube.com/*"],
     });
     chrome.contextMenus.create({
       id: MENU_PAGE_ID,
-      title: "要約",
+      title: chrome.i18n.getMessage("menuSummarize"),
       contexts: ["page", "video"],
       documentUrlPatterns: PLAYER_PAGE_PATTERNS,
     });
@@ -70,7 +70,7 @@ async function startSummary(tabId, url) {
     return;
   }
   if (videoId === null) {
-    await send({ type: "error", message: "動画のリンクではないため、要約できません" });
+    await send({ type: "error", message: chrome.i18n.getMessage("errorNotVideo") });
     return;
   }
 
@@ -79,11 +79,12 @@ async function startSummary(tabId, url) {
       queue.enqueue(videoId, (status) => send({ type: "status", phase: status })),
     );
     if (result.ok) await send({ type: "done", result: result.value });
-    else await send({ type: "error", message: result.message });
+    // 時間切れは表示言語の文に置き換える。それ以外はエンジンの文をそのまま出す（個人版の Gemini タブのエンジンは日本語の文を返す。ストーリー2でエンジンごと差し替える）。
+    else await send({ type: "error", message: result.code === "TIMEOUT" ? chrome.i18n.getMessage("errorTimeout") : result.message });
   } catch (e) {
     // cache・queue から例外が出ても、小窓を「生成中…」のまま残さない（送り先のタブが無い場合を除く）。
     console.error("[yt-summary] 要約の処理に失敗", e);
-    await send({ type: "error", message: `要約の処理に失敗しました: ${e?.message ?? e}` });
+    await send({ type: "error", message: chrome.i18n.getMessage("errorGeneric", String(e?.message ?? e)) });
   }
 }
 

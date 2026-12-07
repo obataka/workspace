@@ -5,15 +5,15 @@
 // クラシックスクリプト。manifest で position.js・overlay-state.js の後に読み込まれる（直接並べる理由は shared/position.js の冒頭）。
 
 (() => {
-  const { clampPosition, initialState, reduce } = globalThis.__ytSummary;
+  const { clampPosition, initialState, reduce, t } = globalThis.__ytSummary;
 
   const WIDTH = 380;
 
+  // .box: 見出し(.head)を固定し本文(.body)だけをスクロールさせるため、枠自体はスクロールさせず縦flexにする。
   const STYLE = `
   :host { all: initial; }
   .box {
     position: fixed; z-index: 2147483647; width: ${WIDTH}px; max-height: 60vh;
-    /* 見出し(.head)を固定し本文(.body)だけをスクロールさせるため、枠自体はスクロールさせず縦flexにする */
     display: flex; flex-direction: column; overflow: hidden;
     box-sizing: border-box; padding: 10px 12px 12px; border-radius: 10px;
     font: 14px/1.6 system-ui, "Hiragino Sans", "Yu Gothic UI", sans-serif;
@@ -101,18 +101,18 @@
   function renderBody() {
     const body = el("div", "body");
     if (state.phase === "waiting") {
-      body.append(el("div", "status", "順番待ち…（前の要約が終わると始まります）"));
+      body.append(el("div", "status", t("overlayWaiting")));
     } else if (state.phase === "running") {
-      body.append(el("div", "status", "生成中…（数十秒かかります）"));
+      body.append(el("div", "status", t("overlayRunning")));
     } else if (state.phase === "error") {
-      body.append(el("div", "error", state.message ?? "エラーが発生しました"));
+      body.append(el("div", "error", state.message ?? t("errorUnknown")));
     } else if (state.phase === "done" && state.result?.kind === "split") {
       const list = el("ul");
       state.result.summaryLines.forEach((line) => list.append(el("li", undefined, line)));
       body.append(list);
       if (state.result.detail) {
         const details = el("details");
-        details.append(el("summary", undefined, "詳細を見る"), el("div", "detail", state.result.detail));
+        details.append(el("summary", undefined, t("overlayShowDetail")), el("div", "detail", state.result.detail));
         body.append(details);
       }
     } else if (state.phase === "done") {
@@ -132,9 +132,9 @@
     const head = el("div", "head");
     const close = el("button", "close", "×");
     close.type = "button";
-    close.title = "閉じる";
+    close.title = t("overlayClose");
     close.addEventListener("click", () => dispatch({ type: "close" }));
-    head.append(el("span", undefined, "動画の要約"), close);
+    head.append(el("span", undefined, t("overlayTitle")), close);
     boxEl.replaceChildren(head, renderBody());
     place();
   }

@@ -71,6 +71,8 @@ function load({ pathname = "/watch", href = "https://www.youtube.com/watch?v=dQw
     chrome: { runtime: { sendMessage: (m) => (order.push("send"), sendMessage ? sendMessage(m) : (sent.push(m), Promise.resolve())) } },
     setTimeout: (fn, delay) => timers.push({ fn, delay }),
     console: { warn: (...a) => warnings.push(a), error: () => {} },
+    // i18n.js（manifest で player-menu.js より前に読み込まれる）の t() の代わり。キー名をそのまま返す。
+    __ytSummary: { t: (key) => key },
   };
   vm.runInNewContext(SOURCE, context);
   return { context, document, sent, order, timers, warnings, list, installMenuItem: context.window.__ytSummaryPlayerMenu.installMenuItem };
@@ -111,13 +113,13 @@ test("INV-ST3-01: 同じファイルを2回実行（二重注入）しても、c
   assert.strictEqual(env.document.listeners.filter((l) => l.type === "contextmenu").length, 1);
 });
 
-test("INV-ST3-01: 追加した項目は、ytp-menuitem のクラス・role=menuitem・ラベル「要約」を持つ", () => {
+test("INV-ST3-01: 追加した項目は、ytp-menuitem のクラス・role=menuitem・ラベル（文言キー menuSummarize）を持つ", () => {
   const { installMenuItem, list, document } = load();
   installMenuItem(document, () => {});
   const item = list.children[0];
   assert.strictEqual(item.className, "ytp-menuitem");
   assert.strictEqual(item.attrs.get("role"), "menuitem");
-  assert.ok(JSON.stringify(item.children.map((c) => c.textContent)).includes("要約"), "ラベルは「要約」");
+  assert.ok(JSON.stringify(item.children.map((c) => c.textContent)).includes("menuSummarize"), "ラベルは辞書の menuSummarize から引く");
 });
 
 test("INV-ST3-01: 右クリックの対象がプレーヤー外なら何もせず、再生ページ以外（ホーム等）のプレーヤーにも差し込まない", () => {

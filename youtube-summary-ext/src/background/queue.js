@@ -50,7 +50,7 @@ export function createQueue({ run, timeoutMs }) {
   async function execute(videoId) {
     let timer;
     const timedOut = new Promise((resolve) => {
-      timer = setTimeout(() => resolve({ ok: false, code: "TIMEOUT", message: "時間切れになりました" }), timeoutMs);
+      timer = setTimeout(() => resolve({ ok: false, code: "TIMEOUT", message: "Timed out" }), timeoutMs);
     });
     try {
       return await Promise.race([run(videoId).then((value) => ({ ok: true, value })), timedOut]);
