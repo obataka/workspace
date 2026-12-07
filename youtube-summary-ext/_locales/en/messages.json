@@ -1,0 +1,50 @@
+{
+  "extName": {
+    "message": "Right-Click Summary for YouTube",
+    "description": "Extension name shown in Chrome and the Web Store"
+  },
+  "extDescription": {
+    "message": "Right-click a YouTube video to read a short AI summary in a small popup. Works with your own free Gemini API key.",
+    "description": "Extension description (max 132 characters)"
+  },
+  "menuSummarize": {
+    "message": "Summarize",
+    "description": "Context menu item and YouTube player menu item"
+  },
+  "overlayTitle": {
+    "message": "Video summary",
+    "description": "Popup header"
+  },
+  "overlayClose": {
+    "message": "Close",
+    "description": "Tooltip of the close button"
+  },
+  "overlayWaiting": {
+    "message": "Waiting… (starts after the current summary finishes)"
+  },
+  "overlayRunning": {
+    "message": "Summarizing… (this takes a few dozen seconds)"
+  },
+  "overlayShowDetail": {
+    "message": "Show details"
+  },
+  "errorNotVideo": {
+    "message": "This is not a video link, so it cannot be summarized."
+  },
+  "errorTimeout": {
+    "message": "Timed out. Please try again later."
+  },
+  "errorGeneric": {
+    "message": "Failed to summarize: $DETAIL$",
+    "description": "Error with a developer-facing detail",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": "Network error"
+      }
+    }
+  },
+  "errorUnknown": {
+    "message": "An error occurred."
+  }
+}

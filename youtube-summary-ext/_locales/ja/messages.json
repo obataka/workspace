@@ -1,0 +1,50 @@
+{
+  "extName": {
+    "message": "YouTube 右クリック要約",
+    "description": "Chrome とウェブストアに表示する拡張機能の名前"
+  },
+  "extDescription": {
+    "message": "YouTube の動画を右クリックすると、AI による短い要約を小窓で表示します。ご自身の無料の Gemini API キーで動作します。",
+    "description": "拡張機能の説明（132 文字以内）"
+  },
+  "menuSummarize": {
+    "message": "要約",
+    "description": "右クリックメニューと YouTube のプレーヤーのメニューの項目"
+  },
+  "overlayTitle": {
+    "message": "動画の要約",
+    "description": "小窓の見出し"
+  },
+  "overlayClose": {
+    "message": "閉じる",
+    "description": "閉じるボタンのツールチップ"
+  },
+  "overlayWaiting": {
+    "message": "順番待ち…（前の要約が終わると始まります）"
+  },
+  "overlayRunning": {
+    "message": "生成中…（数十秒かかります）"
+  },
+  "overlayShowDetail": {
+    "message": "詳細を見る"
+  },
+  "errorNotVideo": {
+    "message": "動画のリンクではないため、要約できません"
+  },
+  "errorTimeout": {
+    "message": "時間切れになりました。時間をおいて再試行してください"
+  },
+  "errorGeneric": {
+    "message": "要約の処理に失敗しました: $DETAIL$",
+    "description": "開発者向けの詳細を含むエラー",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": "Network error"
+      }
+    }
+  },
+  "errorUnknown": {
+    "message": "エラーが発生しました"
+  }
+}
