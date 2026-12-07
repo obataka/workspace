@@ -1,8 +1,15 @@
 {
   "manifest_version": 3,
-  "name": "YouTube 動画要約",
+  "name": "__MSG_extName__",
   "version": "0.3.1",
-  "description": "YouTube の動画を右クリックして、位置付近の小窓に要約を表示する（個人用）",
+  "description": "__MSG_extDescription__",
+  "default_locale": "en",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
   "minimum_chrome_version": "120",
   "permissions": [
     "contextMenus",
