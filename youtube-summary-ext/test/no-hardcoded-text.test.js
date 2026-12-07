@@ -2,11 +2,13 @@
 // 日本語の文字が文字列リテラルに残っていれば、英語の表示言語でも日本語が出る（spec FR-002・SC-003）。
 import { test } from "node:test";
 import assert from "node:assert";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { readFileSync } from "node:fs";
+import { listFiles as listFilesIn } from "../test-support/list-files.js";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
+const listFiles = (dir) => listFilesIn(root, dir);
 
 /**
  * 検査の対象外（理由つき）。除外はここ1か所に置く。
@@ -18,18 +20,6 @@ const EXCLUDED_FILES = ["src/shared/prompt.js", "src/shared/parse-summary.js", "
 
 /** ひらがな・カタカナ・漢字。 */
 const JAPANESE = /[\u{3040}-\u{30ff}\u{3400}-\u{9fff}]/u;
-/**
- * ディレクトリ配下のファイルを再帰的に列挙する。
- * @param {string} dir プロジェクトルートからの相対パス
- * @returns {string[]} プロジェクトルートからの相対パス（区切りは /）
- */
-function listFiles(dir) {
-  return readdirSync(join(root, dir)).flatMap((name) => {
-    const path = `${dir}/${name}`;
-    return statSync(join(root, path)).isDirectory() ? listFiles(path) : [path];
-  });
-}
-
 /** この文字の直後なら、/ は正規表現リテラルの始まり（割り算ではない）。 */
 const REGEX_PREFIX = /[(,=:[!&|?{};+\-*%<>~^]/;
 

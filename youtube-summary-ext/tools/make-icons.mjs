@@ -38,9 +38,10 @@ const LINES = [
  * @returns {Buffer}
  */
 function render(size) {
-  const rows = Buffer.alloc(size * (size * 4 + 1));
+  const stride = size * 4 + 1;
+  const rows = Buffer.alloc(size * stride);
   for (let py = 0; py < size; py++) {
-    rows[py * (size * 4 + 1)] = 0;
+    rows[py * stride] = 0;
     for (let px = 0; px < size; px++) {
       let tile = 0;
       let line = 0;
@@ -55,7 +56,7 @@ function render(size) {
       }
       const samples = SUPERSAMPLE * SUPERSAMPLE;
       const mix = tile === 0 ? 0 : line / tile;
-      const offset = py * (size * 4 + 1) + 1 + px * 4;
+      const offset = py * stride + 1 + px * 4;
       for (let c = 0; c < 3; c++) rows[offset + c] = Math.round(BACKGROUND[c] * (1 - mix) + FOREGROUND[c] * mix);
       rows[offset + 3] = Math.round((255 * tile) / samples);
     }

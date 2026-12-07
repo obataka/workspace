@@ -2,24 +2,14 @@
 // 訳の漏れ・キーの綴り違いは、実機で表示言語を切り替えるまで気づけないため、静的に検査する。
 import { test } from "node:test";
 import assert from "node:assert";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { readFileSync } from "node:fs";
+import { listFiles as listFilesIn } from "../test-support/list-files.js";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
+const listFiles = (dir) => listFilesIn(root, dir);
 const readJson = (path) => JSON.parse(readFileSync(join(root, path), "utf8"));
-
-/**
- * ディレクトリ配下のファイルを再帰的に列挙する。
- * @param {string} dir プロジェクトルートからの相対パス
- * @returns {string[]} プロジェクトルートからの相対パス
- */
-function listFiles(dir) {
-  return readdirSync(join(root, dir)).flatMap((name) => {
-    const path = join(dir, name);
-    return statSync(join(root, path)).isDirectory() ? listFiles(path) : [path];
-  });
-}
 
 /**
  * ソースが参照する文言キーを取り出す（t("…")・getMessage("…")・__MSG_…__・data-i18n="…"）。

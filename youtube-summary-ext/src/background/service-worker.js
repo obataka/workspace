@@ -30,17 +30,18 @@ const cache = createCache({
 
 /** メニューを作り直す。メニューの題名は作った時点の表示言語で決まり、ブラウザの再起動後も残るため、起動のたびにも呼ぶ。 */
 function rebuildMenus() {
+  const title = chrome.i18n.getMessage("menuSummarize");
   chrome.contextMenus.removeAll(() => {
     chrome.contextMenus.create({
       id: MENU_LINK_ID,
-      title: chrome.i18n.getMessage("menuSummarize"),
+      title,
       contexts: ["link"],
       targetUrlPatterns: VIDEO_LINK_PATTERNS,
       documentUrlPatterns: ["https://www.youtube.com/*"],
     });
     chrome.contextMenus.create({
       id: MENU_PAGE_ID,
-      title: chrome.i18n.getMessage("menuSummarize"),
+      title,
       contexts: ["page", "video"],
       documentUrlPatterns: PLAYER_PAGE_PATTERNS,
     });
