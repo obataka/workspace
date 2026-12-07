@@ -28,8 +28,8 @@ const cache = createCache({
   set: (key, value) => chrome.storage.local.set({ [key]: value }),
 });
 
-// 拡張機能のインストール・更新・再読み込みのたびに、メニューを作り直す。
-chrome.runtime.onInstalled.addListener(() => {
+/** メニューを作り直す。メニューの題名は作った時点の表示言語で決まり、ブラウザの再起動後も残るため、起動のたびにも呼ぶ。 */
+function rebuildMenus() {
   chrome.contextMenus.removeAll(() => {
     chrome.contextMenus.create({
       id: MENU_LINK_ID,
@@ -45,7 +45,11 @@ chrome.runtime.onInstalled.addListener(() => {
       documentUrlPatterns: PLAYER_PAGE_PATTERNS,
     });
   });
-});
+}
+
+// インストール・更新・再読み込み、およびブラウザの起動のたびに、メニューを作り直す（表示言語の変更に追従する）。
+chrome.runtime.onInstalled.addListener(rebuildMenus);
+chrome.runtime.onStartup.addListener(rebuildMenus);
 
 /**
  * 動画の要約を始める（右クリックメニュー・独自メニューの共通の入口）。結果は、小窓へのメッセージで返す。

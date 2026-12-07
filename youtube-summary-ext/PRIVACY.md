@@ -20,7 +20,7 @@ Right-Click Summary for YouTube ("the extension") shows a short AI summary of a 
 
 - The extension sends data **only to Google's Gemini API** (`https://generativelanguage.googleapis.com`), using your own API key, and only when you ask for a summary or press the "Test" button.
 - The extension **never sends any data to servers operated by the developer.** The developer has no server and cannot see your API key, the videos you summarize, or the summaries.
-- The extension does not read your browsing history, YouTube account information, comments, or any page content other than the link you right-clicked.
+- The extension does not read your browsing history, YouTube account information, comments, or any page content. It uses only the URL of the video you choose to summarize (the link you right-clicked, or the page you are watching) and the click position used to place the popup. Nothing is stored or sent except the video URL.
 
 ### How Google handles the data
 
@@ -56,7 +56,7 @@ YouTube 右クリック要約（以下「本拡張機能」）は、YouTube の�
 
 - 本拡張機能がデータを送るのは、**Google の Gemini API**（`https://generativelanguage.googleapis.com`）**だけ**です。あなたの API キーを使い、要約を選んだとき、または「テスト」ボタンを押したときにだけ送ります。
 - **開発者が運営するサーバーへは、一切データを送りません。** 開発者はサーバーを持たず、あなたの API キー・要約した動画・要約結果を見ることはできません。
-- 閲覧履歴、YouTube のアカウント情報、コメント、右クリックしたリンク以外のページの内容は読みません。
+- 閲覧履歴、YouTube のアカウント情報、コメント、ページの内容は読みません。使うのは、要約を選んだ動画の URL（右クリックしたリンク、または見ているページ）と、小窓を出す位置に使うクリック位置だけです。動画の URL 以外は、保存も送信もしません。
 
 ### Google 側でのデータの扱い
 
