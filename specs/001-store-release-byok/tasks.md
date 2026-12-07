@@ -17,7 +17,7 @@
 
 ## Phase 1: Setup
 
-- [ ] T001 前提: 介入ポイント1で承認された時点の `specs/001-store-release-byok/`・`.specify/feature.json` が `main` にコミット済みであること（このコミットが「承認された設計の SHA」。未コミットなら承認後にコミットしてから始める）。`main` から専用ブランチ `001-store-release-byok` を切り、起点 SHA と承認された設計の SHA を `youtube-summary-ext/plan/DECISIONS.md` の索引と新しい節へ記録する（`rules/planning.md` §1-2・§3）。完了条件: `git log --oneline -1` の SHA が DECISIONS.md に在る
+- [x] T001 前提: 介入ポイント1で承認された時点の `specs/001-store-release-byok/`・`.specify/feature.json` が `main` にコミット済みであること（このコミットが「承認された設計の SHA」。未コミットなら承認後にコミットしてから始める）。`main` から専用ブランチ `001-store-release-byok` を切り、起点 SHA と承認された設計の SHA を `youtube-summary-ext/plan/DECISIONS.md` の索引と新しい節へ記録する（`rules/planning.md` §1-2・§3）。完了条件: `git log --oneline -1` の SHA が DECISIONS.md に在る
 
 Phase 2（Foundational）は無い（両ストーリーとも既存の verify・テスト基盤をそのまま使う）。
 
