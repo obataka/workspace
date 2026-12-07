@@ -58,5 +58,77 @@
   },
   "errorNetwork": {
     "message": "Gemini API に接続できませんでした。接続を確認して再試行してください"
+  },
+  "optionsTitle": {
+    "message": "YouTube 右クリック要約 — 設定"
+  },
+  "optionsKeyHeading": {
+    "message": "Gemini API キー"
+  },
+  "optionsStep1": {
+    "message": "1. Google AI Studio を開き、Google アカウントでログインする:"
+  },
+  "optionsStep1Link": {
+    "message": "無料の API キーを取得"
+  },
+  "optionsStep2": {
+    "message": "2. 「API キーを作成」を押し、キーをコピーする（クレジットカードは不要）"
+  },
+  "optionsStep3": {
+    "message": "3. 下の欄に貼り付けて「保存」を押し、「テスト」で確かめる"
+  },
+  "optionsKeyLabel": {
+    "message": "API キー"
+  },
+  "optionsShow": {
+    "message": "表示"
+  },
+  "optionsHide": {
+    "message": "隠す"
+  },
+  "optionsSave": {
+    "message": "保存"
+  },
+  "optionsClear": {
+    "message": "キーを削除"
+  },
+  "optionsTest": {
+    "message": "テスト"
+  },
+  "optionsSaved": {
+    "message": "保存しました"
+  },
+  "optionsCleared": {
+    "message": "キーを削除しました"
+  },
+  "optionsTesting": {
+    "message": "テスト中…"
+  },
+  "optionsTestOk": {
+    "message": "使用可能です"
+  },
+  "optionsTestInvalid": {
+    "message": "キーが無効か、Gemini API を使う権限がありません"
+  },
+  "optionsTestQuota": {
+    "message": "キーは有効ですが、利用上限に達しています。時間をおいて再試行してください"
+  },
+  "optionsTestNetwork": {
+    "message": "Gemini API に接続できませんでした。接続を確認して再試行してください"
+  },
+  "optionsPrivacyNote": {
+    "message": "キーはこの端末にだけ保存し、Google の Gemini API にだけ送ります。無料枠では、送信内容が Google の製品改善に使われることがあります。"
+  },
+  "optionsLanguageHeading": {
+    "message": "要約の言語"
+  },
+  "optionsLanguageLabel": {
+    "message": "要約を書く言語"
+  },
+  "optionsLanguageEn": {
+    "message": "英語"
+  },
+  "optionsLanguageJa": {
+    "message": "日本語"
   }
 }

@@ -17,6 +17,19 @@ const UNKNOWN = { messageKey: "errorUnknown", action: null };
 export const ERROR_CODES = Object.keys(TABLE);
 
 /**
+ * 設定ページの「テスト」の結果の文言キー（spec FR-009 の4種。contracts C4）。
+ * testKey は動画を送らないので VIDEO_UNSUPPORTED は想定外の応答として「通信エラー」に含める。
+ * @param {string | null} code 失敗コード。成功なら null
+ * @returns {string} 文言キー
+ */
+export function testResultKey(code) {
+  if (code === null) return "optionsTestOk";
+  if (code === "INVALID_KEY" || code === "KEY_DENIED") return "optionsTestInvalid";
+  if (code === "QUOTA") return "optionsTestQuota";
+  return "optionsTestNetwork";
+}
+
+/**
  * 失敗コードの表示を返す。
  * @param {string | undefined} code 失敗コード（EngineError の code など）
  * @returns {{messageKey: string, action: "open-options" | null}} 文言キーとボタン。未知のコードは errorUnknown・ボタンなし

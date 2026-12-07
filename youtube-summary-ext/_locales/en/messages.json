@@ -58,5 +58,77 @@
   },
   "errorNetwork": {
     "message": "Could not reach the Gemini API. Check your connection and try again."
+  },
+  "optionsTitle": {
+    "message": "Right-Click Summary for YouTube — Settings"
+  },
+  "optionsKeyHeading": {
+    "message": "Gemini API key"
+  },
+  "optionsStep1": {
+    "message": "1. Open Google AI Studio and sign in with your Google account:"
+  },
+  "optionsStep1Link": {
+    "message": "Get a free API key"
+  },
+  "optionsStep2": {
+    "message": "2. Press \"Create API key\" and copy the key (no credit card needed)."
+  },
+  "optionsStep3": {
+    "message": "3. Paste the key below, press \"Save\", then \"Test\"."
+  },
+  "optionsKeyLabel": {
+    "message": "API key"
+  },
+  "optionsShow": {
+    "message": "Show"
+  },
+  "optionsHide": {
+    "message": "Hide"
+  },
+  "optionsSave": {
+    "message": "Save"
+  },
+  "optionsClear": {
+    "message": "Delete key"
+  },
+  "optionsTest": {
+    "message": "Test"
+  },
+  "optionsSaved": {
+    "message": "Saved."
+  },
+  "optionsCleared": {
+    "message": "The key was deleted."
+  },
+  "optionsTesting": {
+    "message": "Testing…"
+  },
+  "optionsTestOk": {
+    "message": "The key works."
+  },
+  "optionsTestInvalid": {
+    "message": "The key is invalid or not allowed to use the Gemini API."
+  },
+  "optionsTestQuota": {
+    "message": "The key works, but the usage limit has been reached. Try again later."
+  },
+  "optionsTestNetwork": {
+    "message": "Could not reach the Gemini API. Check your connection and try again."
+  },
+  "optionsPrivacyNote": {
+    "message": "Your key is stored only on this device and is sent only to Google's Gemini API. On the free tier, Google may use submitted content to improve its products."
+  },
+  "optionsLanguageHeading": {
+    "message": "Summary language"
+  },
+  "optionsLanguageLabel": {
+    "message": "Write summaries in"
+  },
+  "optionsLanguageEn": {
+    "message": "English"
+  },
+  "optionsLanguageJa": {
+    "message": "Japanese"
   }
 }
