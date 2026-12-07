@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube 動画要約",
+  "version": "0.3.1",
+  "description": "YouTube の動画を右クリックして、位置付近の小窓に要約を表示する（個人用）",
+  "minimum_chrome_version": "120",
+  "permissions": ["contextMenus", "storage", "tabs"],
+  "host_permissions": ["https://www.youtube.com/*", "https://gemini.google.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": [
+        "src/shared/position.js",
+        "src/shared/overlay-state.js",
+        "src/content/overlay.js",
+        "src/content/youtube.js",
+        "src/content/player-menu.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://gemini.google.com/*"],
+      "js": ["src/content/gemini-driver.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  }
+}
