@@ -23,11 +23,13 @@ const QUEUE_TIMEOUT_MS = ENGINE_TIMEOUT_MS + 10000;
  * @returns {{start: (url: string | undefined, send: (event: object) => Promise<boolean>) => Promise<void>}}
  */
 export function createSummaryFlow({ settings, cacheStorage, engine, t, keepAlive, log = console }) {
-  /** キューのキー → 要求の時点の設定と URL。設定を要求ごとに固定し、実行中に変わっても進行中の要約には効かせない。 */
+  /** キューのキー → 要求の時点の設定と URL。実行中に設定が変わっても進行中の要約には効かせない。同じキーの順番待ち中は後の要求の値が使われる。 */
   const jobs = new Map();
   const queue = createQueue({
     run: (jobKey) => {
+      // 読んだらその場で消す（後から来た同キーの要求の項目を、別の要求の後始末が消さないように）。
       const { videoUrl, apiKey, language } = jobs.get(jobKey);
+      jobs.delete(jobKey);
       return keepAlive(async () => parseSummary(await engine.summarize(videoUrl, { apiKey, language, timeoutMs: ENGINE_TIMEOUT_MS })));
     },
     timeoutMs: QUEUE_TIMEOUT_MS,
@@ -58,12 +60,11 @@ export function createSummaryFlow({ settings, cacheStorage, engine, t, keepAlive
       }
       const videoId = videoIdFromUrl(url ?? "");
       if (videoId === null) return void (await sendError(send, "NOT_VIDEO"));
-      const [apiKey, language] = await Promise.all([settings.getApiKey(), settings.getSummaryLanguage()]);
-      if (!apiKey) return void (await sendError(send, "NO_API_KEY"));
-
-      // キャッシュとキューのキーに出力言語を含める（spec FR-015）。キャッシュの保存キーは summary.<lang>.<videoId> になる。
-      const jobKey = `${language}.${videoId}`;
       try {
+        const [apiKey, language] = await Promise.all([settings.getApiKey(), settings.getSummaryLanguage()]);
+        if (!apiKey) return void (await sendError(send, "NO_API_KEY"));
+        // キャッシュとキューのキーに出力言語を含める（spec FR-015）。キャッシュの保存キーは summary.<lang>.<videoId> になる。
+        const jobKey = `${language}.${videoId}`;
         const result = await cache.getOrCompute(jobKey, () => {
           // URL は検証済みの ID から組み立て直す（付加パラメータを API へ送らない）。
           jobs.set(jobKey, { videoUrl: `https://www.youtube.com/watch?v=${videoId}`, apiKey, language });
@@ -75,8 +76,6 @@ export function createSummaryFlow({ settings, cacheStorage, engine, t, keepAlive
         // cache・queue の例外でも、小窓を「生成中」のまま残さない。ログには種類だけを残す（文にキーが混ざる可能性を避ける）。
         log.error("[yt-summary] summary failed:", e?.name ?? typeof e);
         await sendError(send, undefined);
-      } finally {
-        jobs.delete(jobKey);
       }
     },
   };

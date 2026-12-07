@@ -62,8 +62,9 @@ $("clear").addEventListener("click", async () => {
 });
 
 $("test").addEventListener("click", async () => {
-  // 入力欄のキーを試す（保存前に確かめられるように）。空なら保存済みのキー。
-  const key = keyInput.value.trim() || (await settings.getApiKey());
+  // 要約が使うキーと同じものを試すため、先に保存してから試す（spec FR-009）。
+  await settings.setApiKey(keyInput.value);
+  const key = await settings.getApiKey();
   if (!key) return showStatus("errorNoApiKey");
   showStatus("optionsTesting");
   $("test").disabled = true;

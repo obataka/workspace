@@ -92,11 +92,13 @@ test("INV-US2-18: 設定は要約1件ごとに読み、進行中の要約はそ�
   const running = ctx.run(`https://www.youtube.com/watch?v=${ID}`);
   await new Promise((r) => setTimeout(r, 5));
   ctx.settings.apiKey = "new-key";
+  ctx.settings.language = "ja";
   release();
   await running;
   await ctx.run("https://www.youtube.com/watch?v=aaaaaaaaaaa");
   assert.deepStrictEqual(ctx.calls.map((c) => c.apiKey), [KEY, "new-key"]);
-  assert.strictEqual(ctx.calls[1].language, "en");
+  assert.deepStrictEqual(ctx.calls.map((c) => c.language), ["en", "ja"]);
+  assert.deepStrictEqual([...ctx.storage.keys()].sort(), [`summary.en.${ID}`, `summary.ja.aaaaaaaaaaa`]);
 });
 
 test("INV-US2-19: エンジンの例外の文がキーを含んでも、小窓へ送る文とログに API キーが含まれない", async () => {

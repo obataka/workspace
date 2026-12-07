@@ -8,7 +8,7 @@
 /** エンジンの失敗。code は利用者向けの文への変換と、キャッシュしない判定に使う。 */
 export class EngineError extends Error {
   /**
-   * @param {string} code エラーの種類（NO_EDITOR など）
+   * @param {string} code エラーの種類（contracts C4 のコード。INVALID_KEY・QUOTA など）
    * @param {string} message 原因の説明
    */
   constructor(code, message) {

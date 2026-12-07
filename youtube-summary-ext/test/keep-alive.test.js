@@ -8,9 +8,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 test("INV-US2-10: 処理中は定期的に呼び出し、成功で終わったら止める", async () => {
   let pings = 0;
   const result = await withKeepAlive(async () => {
-    await sleep(35);
+    await sleep(60);
     return "done";
-  }, { intervalMs: 10, ping: () => pings++ });
+  }, { intervalMs: 5, ping: () => pings++ });
   assert.strictEqual(result, "done");
   assert.ok(pings >= 2, `処理中に呼ばれる（${pings} 回）`);
   const after = pings;

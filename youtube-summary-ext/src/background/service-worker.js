@@ -13,6 +13,9 @@ const PLAYER_PAGE_PATTERNS = ["https://www.youtube.com/watch*", "https://www.you
 /** 一覧のサムネイル等の動画リンクに限定する（個人版 spec FR-001）。 */
 const VIDEO_LINK_PATTERNS = [...PLAYER_PAGE_PATTERNS, "https://youtu.be/*"];
 
+// API キーをコンテンツスクリプト（youtube.com 上の信頼されない文脈）から読めないようにする。
+chrome.storage.local.setAccessLevel({ accessLevel: "TRUSTED_CONTEXTS" }).catch((e) => console.warn("[yt-summary] could not restrict storage access", e));
+
 const settings = createSettings(
   {
     get: (key) => chrome.storage.local.get(key),

@@ -64,7 +64,7 @@ data-model.md を正とする（`settings.apiKey`・`settings.summaryLanguage`�
 
 ## C6. 表示文言のキー（最低限）
 
-`extName`・`extDescription`・`menuSummarize`・`overlayTitle`・`overlayClose`・`overlayWaiting`・`overlayRunning`・`overlayShowDetail`・`overlayOpenOptions`・`errorNoApiKey`・`errorInvalidKey`・`errorKeyDenied`・`errorQuota`・`errorVideoUnsupported`・`errorNetwork`・`errorTimeout`・`errorNotVideo`・`errorGeneric`・設定ページの文言（`options*`）
+`extName`・`extDescription`・`menuSummarize`・`overlayTitle`・`overlayClose`・`overlayWaiting`・`overlayRunning`・`overlayShowDetail`・`overlayOpenOptions`・`errorNoApiKey`・`errorInvalidKey`・`errorKeyDenied`・`errorQuota`・`errorVideoUnsupported`・`errorNetwork`・`errorTimeout`・`errorNotVideo`・設定ページの文言（`options*`）
 
 ## C7. manifest の公開版の形（抜粋）
 
