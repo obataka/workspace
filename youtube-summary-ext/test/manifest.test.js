@@ -31,3 +31,16 @@ test("INV-US1-05: manifest.json の icons が 4サイズを指し、指す先の
     assert.deepStrictEqual(readPngSize(url), { width: Number(size), height: Number(size) }, path);
   }
 });
+
+/** 個人版の旧エンジン（spec FR-017 で削除）。 */
+const REMOVED_ENGINE_FILES = ["gemini-tab.js", "gemini-driver.js"];
+
+test("INV-US2-15: src/ のどのファイルも、削除した旧エンジン（gemini-tab.js・gemini-driver.js）を参照しない", async () => {
+  const { listFiles } = await import("../test-support/list-files.js");
+  const { fileURLToPath } = await import("node:url");
+  const root = fileURLToPath(new URL("..", import.meta.url));
+  const offenders = listFiles(root, "src")
+    .filter((path) => path.endsWith(".js") && !REMOVED_ENGINE_FILES.some((name) => path.endsWith(`/${name}`)))
+    .filter((path) => REMOVED_ENGINE_FILES.some((name) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8").includes(name)));
+  assert.deepStrictEqual(offenders, []);
+});

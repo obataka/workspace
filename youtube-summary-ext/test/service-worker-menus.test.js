@@ -8,7 +8,7 @@ test("INV-US1-03: onInstalled・onStartup のどちらでも、menuSummarize の
   const event = (name) => ({ addListener: (fn) => (listeners[name] = fn) });
   const noop = { addListener() {} };
   globalThis.chrome = {
-    i18n: { getMessage: (key) => `msg:${key}` },
+    i18n: { getMessage: (key) => `msg:${key}`, getUILanguage: () => "en" },
     runtime: { onInstalled: event("installed"), onStartup: event("startup"), onMessage: noop },
     contextMenus: { removeAll: (cb) => cb(), create: (item) => created.push(item), onClicked: noop },
     storage: { local: { get: async () => ({}), set: async () => {} } },

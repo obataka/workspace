@@ -34,16 +34,6 @@
   "errorTimeout": {
     "message": "Timed out. Please try again later."
   },
-  "errorGeneric": {
-    "message": "Failed to summarize: $DETAIL$",
-    "description": "Error with a developer-facing detail",
-    "placeholders": {
-      "detail": {
-        "content": "$1",
-        "example": "Network error"
-      }
-    }
-  },
   "errorUnknown": {
     "message": "An error occurred."
   },

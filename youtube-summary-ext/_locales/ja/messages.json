@@ -34,16 +34,6 @@
   "errorTimeout": {
     "message": "時間切れになりました。時間をおいて再試行してください"
   },
-  "errorGeneric": {
-    "message": "要約の処理に失敗しました: $DETAIL$",
-    "description": "開発者向けの詳細を含むエラー",
-    "placeholders": {
-      "detail": {
-        "content": "$1",
-        "example": "Network error"
-      }
-    }
-  },
   "errorUnknown": {
     "message": "エラーが発生しました"
   },
