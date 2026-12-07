@@ -50,5 +50,23 @@
   "overlayOpenOptions": {
     "message": "設定を開く",
     "description": "小窓のボタン。オプションページを開く"
+  },
+  "errorNoApiKey": {
+    "message": "Gemini API キーが未設定です。設定を開いて、無料のキーを登録してください"
+  },
+  "errorInvalidKey": {
+    "message": "Gemini API キーが無効です。設定でキーを確認してください"
+  },
+  "errorKeyDenied": {
+    "message": "この Gemini API キーでは API を使えません（無効化・制限の可能性があります）。設定でキーを確認してください"
+  },
+  "errorQuota": {
+    "message": "Gemini API の利用上限に達しました。時間をおいて再試行してください"
+  },
+  "errorVideoUnsupported": {
+    "message": "この動画は要約できません（非公開・長すぎる・ライブ配信など）"
+  },
+  "errorNetwork": {
+    "message": "Gemini API に接続できませんでした。接続を確認して再試行してください"
   }
 }

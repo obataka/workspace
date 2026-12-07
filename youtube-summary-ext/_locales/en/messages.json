@@ -50,5 +50,23 @@
   "overlayOpenOptions": {
     "message": "Open settings",
     "description": "Button in the popup that opens the options page"
+  },
+  "errorNoApiKey": {
+    "message": "No Gemini API key is set. Open the settings and add your free key."
+  },
+  "errorInvalidKey": {
+    "message": "The Gemini API key is invalid. Check the key in the settings."
+  },
+  "errorKeyDenied": {
+    "message": "This Gemini API key is not allowed to use the API (it may be disabled or restricted). Check the key in the settings."
+  },
+  "errorQuota": {
+    "message": "You have reached the Gemini API usage limit. Please try again later."
+  },
+  "errorVideoUnsupported": {
+    "message": "This video cannot be summarized (for example, it is private, too long, or a live stream)."
+  },
+  "errorNetwork": {
+    "message": "Could not reach the Gemini API. Check your connection and try again."
   }
 }
