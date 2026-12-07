@@ -9,6 +9,7 @@
 - 2026-11-25 ST4（予備エンジン）は保留（利用者の決定。日常使いで困ってから対応）
 - 2026-11-27 日常使いの改善2件（小窓の見出し固定・Gemini タブの自動クローズ。FR-011 の逸脱）
 - 2026-12-07 ストア公開版（specs/001-store-release-byok）Phase1 承認・US1/US2 着手
+- 2026-12-07 ストア公開版 US1（掲載準備）完了
 
 ## 2026-11-25 Phase1 承認（介入ポイント1）
 
@@ -83,3 +84,11 @@
 - 仕分け: constitution へ 0件（版 なし。`.specify/memory/constitution.md` は未作成）／spec.md へ 6件（Clarifications Session 2026-12-07）
 - 決裁済みの★: 旧エンジン（gemini-tab.js・gemini-driver.js）は削除／要約の出力言語は設定ページで選ぶ（既定は UI 言語）／入力は動画 URL のみ（字幕の代替なし）／設定は独立したオプションページ／問い合わせは workspace リポジトリの Issues のみ／モデルは gemini-4-hydrogen（無料枠で使えなければ gemini-3.5-flash-lite。T020 で確認）
 - 再開時: `specs/001-store-release-byok/tasks.md` のチェック状況と、本ファイルの末尾を読む
+
+## 2026-12-07 ストア公開版 US1（掲載準備）完了
+
+- ストーリー: specs/001-store-release-byok の User Story 1 ／ 起点 `890c56d` ／ 承認された設計 `c35b3d7` ／ 仕分け: 上の Phase1 承認の節のとおり
+- ★未指定の判断: ①`t()` は訳の無いキーでキー名を返す ②アイコンは `tools/make-icons.mjs` の生成物（藍色の角丸に横線3本） ③画面に出る文言はすべて辞書化。console の文・`prompt.js`・旧エンジン2ファイルは検査の対象外（除外は `test/no-hardcoded-text.test.js` の1か所）
+- レビュー（story-review・Solo）: 修正済み = 起動時のメニュー再作成の文言・アイコン寸法の照合・文言検査の精度・PRIVACY.md と撮影手順の記述（`b72029a`）、simplify（`9fad292`）。Critical・Important の残りなし
+- 持ち越し（Minor）: ①時間切れ以外のエンジンのエラー文は日本語のまま（旧エンジンの文。US2 でエンジンごと置き換える）②掲載文の「Collected: none」が、ストアの「収集」の定義と合うか未確認（提出前に利用者が確認）③失敗コード→文言の対応が分散（US2 の error-display.js で1か所にする）
+- 結果: テスト 66 件 pass（52 → 66）。手動確認（quickstart S1-1〜S1-3）は未実施。次は US2（T009〜）
