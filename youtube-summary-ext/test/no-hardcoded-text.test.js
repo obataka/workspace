@@ -14,9 +14,8 @@ const listFiles = (dir) => listFilesIn(root, dir);
  * 検査の対象外（理由つき）。除外はここ1か所に置く。
  * - prompt.js: 日本語の要約を頼む指示文は、画面に出ない意図した日本語
  * - parse-summary.js: 日本語の要約の見出し（【詳細】等）を読み取る正規表現。画面に出る文言ではなく、prompt.js の指示と対の形式
- * - gemini-tab.js・gemini-driver.js: 個人版の旧エンジン。ストーリー2（T017）で削除する
  */
-const EXCLUDED_FILES = ["src/shared/prompt.js", "src/shared/parse-summary.js", "src/background/engines/gemini-tab.js", "src/content/gemini-driver.js"];
+const EXCLUDED_FILES = ["src/shared/prompt.js", "src/shared/parse-summary.js"];
 
 /** ひらがな・カタカナ・漢字。 */
 const JAPANESE = /[\u{3040}-\u{30ff}\u{3400}-\u{9fff}]/u;
