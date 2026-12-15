@@ -15,7 +15,10 @@ function fakeBrowser() {
     window: { addEventListener() {}, innerWidth: 1000, innerHeight: 700 },
     document: { addEventListener() {}, createElement: () => ({}), documentElement: {}, body: {} },
     location: { href: "https://www.youtube.com/watch?v=dQw4w9WgXcQ", pathname: "/watch" },
-    chrome: { runtime: { onMessage: { addListener: (fn) => listeners.push(fn) }, sendMessage: () => Promise.resolve() } },
+    chrome: {
+      runtime: { onMessage: { addListener: (fn) => listeners.push(fn) }, sendMessage: () => Promise.resolve() },
+      i18n: { getMessage: () => "" },
+    },
     console,
     setTimeout: () => 0,
     ResizeObserver: class {},
@@ -39,6 +42,17 @@ test("YouTube 用の content_scripts は、依存の順（position → overlay-s
   assert.strictEqual(typeof context.__ytSummary.handleUpdate, "function", "overlay.js が handleUpdate を公開している");
   assert.strictEqual(typeof context.__ytSummary.clampPosition, "function");
   assert.strictEqual(typeof context.__ytSummary.reduce, "function");
+  assert.strictEqual(typeof context.__ytSummary.t, "function", "i18n.js が t を公開している");
+});
+
+test("INV-US1-06: YouTube 用の content_scripts で、i18n.js は t() を使うどのスクリプトよりも先に読み込まれる", () => {
+  const i18nIndex = youtubeScripts.findIndex((p) => p.endsWith("/i18n.js"));
+  assert.ok(i18nIndex >= 0, "i18n.js が content_scripts に在る");
+  for (const [index, path] of youtubeScripts.entries()) {
+    if (index === i18nIndex) continue;
+    const source = readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+    if (/\bt\(/.test(source)) assert.ok(i18nIndex < index, `${path} は t() を使うので、i18n.js より後に読み込む`);
+  }
 });
 
 test("YouTube 用の content_scripts は、動的 import に頼らない（web_accessible_resources が無く、import() を使わない）", () => {

@@ -8,6 +8,9 @@
 - 2026-11-25 ST3 完了（再生中の動画の右クリックから要約）
 - 2026-11-25 ST4（予備エンジン）は保留（利用者の決定。日常使いで困ってから対応）
 - 2026-11-27 日常使いの改善2件（小窓の見出し固定・Gemini タブの自動クローズ。FR-011 の逸脱）
+- 2026-12-07 ストア公開版（specs/001-store-release-byok）Phase1 承認・US1/US2 着手
+- 2026-12-07 ストア公開版 US1（掲載準備）完了
+- 2026-12-07 ストア公開版 US2（BYOK 移行）完了・T020（利用者の手動確認）待ち
 
 ## 2026-11-25 Phase1 承認（介入ポイント1）
 
@@ -74,3 +77,28 @@
 - ★未指定の判断: ①見出しの固定は sticky ではなく flex で分離（sticky は上余白の分だけ本文が見切れる） ②閉じる対象は拡張機能が作ったタブのみ（常に閉じる案は、普段使いのタブを巻き込むため却下） ③閉じる失敗は `console.warn` のみで要約結果は返す
 - 結果: 既存テスト52件 pass。スタイルとタブ操作を検査するテストは無く、2件とも実機で確認済み（利用者）。移行時の注意: 既存の開きっぱなしのタブは自動では閉じない（手動で1回閉じる）
 - 次: 先に直す候補（上の ST4 保留の節）は変わらず。再開時は本ファイルの末尾を読む
+
+## 2026-12-07 ストア公開版（specs/001-store-release-byok）Phase1 承認・着手
+
+- 設計: `specs/001-store-release-byok/`（spec・plan・research・data-model・contracts・quickstart・tasks）。承認された設計の SHA: `c35b3d7`（main）
+- 起点: ブランチ `001-store-release-byok`、起点コミット `c35b3d7`。これ以降は git 管理（個人版の「git 管理しない」方針は、公開版では適用しない）
+- 仕分け: constitution へ 0件（版 なし。`.specify/memory/constitution.md` は未作成）／spec.md へ 6件（Clarifications Session 2026-12-07）
+- 決裁済みの★: 旧エンジン（gemini-tab.js・gemini-driver.js）は削除／要約の出力言語は設定ページで選ぶ（既定は UI 言語）／入力は動画 URL のみ（字幕の代替なし）／設定は独立したオプションページ／問い合わせは workspace リポジトリの Issues のみ／モデルは gemini-4-hydrogen（無料枠で使えなければ gemini-3.5-flash-lite。T020 で確認）
+- 再開時: `specs/001-store-release-byok/tasks.md` のチェック状況と、本ファイルの末尾を読む
+
+## 2026-12-07 ストア公開版 US1（掲載準備）完了
+
+- ストーリー: specs/001-store-release-byok の User Story 1 ／ 起点 `890c56d` ／ 承認された設計 `c35b3d7` ／ 仕分け: 上の Phase1 承認の節のとおり
+- ★未指定の判断: ①`t()` は訳の無いキーでキー名を返す ②アイコンは `tools/make-icons.mjs` の生成物（藍色の角丸に横線3本） ③画面に出る文言はすべて辞書化。console の文・`prompt.js`・旧エンジン2ファイルは検査の対象外（除外は `test/no-hardcoded-text.test.js` の1か所）
+- レビュー（story-review・Solo）: 修正済み = 起動時のメニュー再作成の文言・アイコン寸法の照合・文言検査の精度・PRIVACY.md と撮影手順の記述（`b72029a`）、simplify（`9fad292`）。Critical・Important の残りなし
+- 持ち越し（Minor）: ①時間切れ以外のエンジンのエラー文は日本語のまま（旧エンジンの文。US2 でエンジンごと置き換える）②掲載文の「Collected: none」が、ストアの「収集」の定義と合うか未確認（提出前に利用者が確認）③失敗コード→文言の対応が分散（US2 の error-display.js で1か所にする）
+- 結果: テスト 66 件 pass（52 → 66）。手動確認（quickstart S1-1〜S1-3）は未実施。次は US2（T009〜）
+
+## 2026-12-07 ストア公開版 US2（BYOK 移行）完了・T020 待ち
+
+- ストーリー: specs/001-store-release-byok の User Story 2 ／ 起点 `f8693e1` ／ 承認された設計 `c35b3d7`
+- ★未指定の判断: ①要約の流れを `summary-flow.js` に切り出し、依存を引数で受ける ②設定ページの「テスト」は入力中のキーを先に保存してから試す（レビュー R で変更。要約が使うキーと同じものを試すため）③`storage.local` をコンテンツスクリプトから読めないよう `setAccessLevel` を呼ぶ（レビューで追加。効くかは実機で未確認。失敗しても起動は止めない `67b2238`）
+- 逸脱: `options_page` の追加を T017 から T018 へ移した（設定ページのファイルができる前に manifest が存在しないファイルを指さないように）。plan 構成の `summary-flow.js`・`error-display.js` は tasks 作成時に追加済み
+- レビュー（story-review・Solo）: ①の指摘 R1〜R9 を修正（`bcd5853`）。③simplify は④で Important（設定の戻り値を固定するテストが無い）が出たため規則どおり破棄。Critical・Important の残りなし
+- 結果: テスト 114 件 pass（66 → 114）。実 API への通信は未実施
+- 次: T020 ─ 利用者が quickstart の手動確認（Q0〜Q6）を行い、R1（Hydrogen の無料枠）・R3（無効キーのステータス）・R7（英語の区切り）・Q2c（AI Studio のリンク）・Q1（setAccessLevel）の結果を research.md に追記する

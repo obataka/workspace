@@ -1,26 +1,38 @@
 {
   "manifest_version": 3,
-  "name": "YouTube 動画要約",
-  "version": "0.3.1",
-  "description": "YouTube の動画を右クリックして、位置付近の小窓に要約を表示する（個人用）",
+  "name": "__MSG_extName__",
+  "version": "1.0.0",
+  "description": "__MSG_extDescription__",
+  "default_locale": "en",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "options_page": "src/options/options.html",
   "minimum_chrome_version": "120",
-  "permissions": ["contextMenus", "storage", "tabs"],
-  "host_permissions": ["https://www.youtube.com/*", "https://gemini.google.com/*"],
+  "permissions": [
+    "contextMenus",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
   "content_scripts": [
     {
-      "matches": ["https://www.youtube.com/*"],
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
       "js": [
+        "src/content/i18n.js",
         "src/shared/position.js",
         "src/shared/overlay-state.js",
         "src/content/overlay.js",
         "src/content/youtube.js",
         "src/content/player-menu.js"
       ],
-      "run_at": "document_idle"
-    },
-    {
-      "matches": ["https://gemini.google.com/*"],
-      "js": ["src/content/gemini-driver.js"],
       "run_at": "document_idle"
     }
   ],

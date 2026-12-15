@@ -17,7 +17,7 @@
 
 ## Phase 1: Setup
 
-- [ ] T001 前提: 介入ポイント1で承認された時点の `specs/001-store-release-byok/`・`.specify/feature.json` が `main` にコミット済みであること（このコミットが「承認された設計の SHA」。未コミットなら承認後にコミットしてから始める）。`main` から専用ブランチ `001-store-release-byok` を切り、起点 SHA と承認された設計の SHA を `youtube-summary-ext/plan/DECISIONS.md` の索引と新しい節へ記録する（`rules/planning.md` §1-2・§3）。完了条件: `git log --oneline -1` の SHA が DECISIONS.md に在る
+- [x] T001 前提: 介入ポイント1で承認された時点の `specs/001-store-release-byok/`・`.specify/feature.json` が `main` にコミット済みであること（このコミットが「承認された設計の SHA」。未コミットなら承認後にコミットしてから始める）。`main` から専用ブランチ `001-store-release-byok` を切り、起点 SHA と承認された設計の SHA を `youtube-summary-ext/plan/DECISIONS.md` の索引と新しい節へ記録する（`rules/planning.md` §1-2・§3）。完了条件: `git log --oneline -1` の SHA が DECISIONS.md に在る
 
 Phase 2（Foundational）は無い（両ストーリーとも既存の verify・テスト基盤をそのまま使う）。
 
@@ -37,13 +37,13 @@ Phase 2（Foundational）は無い（両ストーリーとも既存の verify・
 
 ### Implementation for User Story 1（各タスク内でテスト先行）
 
-- [ ] T002 [US1] TDD: `test/i18n-locales.test.js` を先に書いて落ちるのを見てから、`_locales/en/messages.json` と `_locales/ja/messages.json` を作る（contracts C6 のうち US1 で使うキー: `extName`・`extDescription`・`menuSummarize`・`overlay*`・既存のエラー文）。INV-US1-01・02 を固定。FR-001・002
-- [ ] T003 [US1] TDD: `src/content/i18n.js`（クラシック。`globalThis.__ytSummary.t(key, subs)`）を作り、`manifest.json` の YouTube 用 `content_scripts` の先頭に追加する。`test-support/load-classic.js` に `chrome.i18n.getMessage` の差し替えを足し、`test/content-scripts-load.test.js` の期待する読み込み順を更新する。INV-US1-06・07 を固定。FR-002
-- [ ] T004 [US1] TDD: `test/no-hardcoded-text.test.js`（INV-US1-03）を先に書き、画面に出る日本語の文字列を `t()` / `chrome.i18n.getMessage` に置き換える。対象: `src/content/overlay.js`（状態表示・見出し・ボタン）・`src/content/player-menu.js`（項目名）・`src/background/service-worker.js`（メニュー名・エラー文）・`src/background/queue.js`（時間切れの文）・`src/shared/overlay-state.js`（既定のエラー文があれば）。検査の対象外: `src/shared/prompt.js`（日本語の指示文は意図したもの）、`console.*` の引数（開発者向け）、US2 の T017 で削除する `src/background/engines/gemini-tab.js`・`src/content/gemini-driver.js`。既存テストが日本語の文言を照合している箇所は、文言キーの照合へ直す（件数は減らさない）。FR-002
-- [ ] T005 [US1] TDD: `test/icons.test.js`（INV-US1-05）を先に書き、`tools/make-icons.mjs`（Node 標準の `zlib` だけで PNG を書き出す。research R9 の図案）を作って `icons/icon16.png`・`icon32.png`・`icon48.png`・`icon128.png` を生成してコミットする。FR-003
-- [ ] T006 [US1] TDD: `test/manifest.test.js` に INV-US1-04 を先に書き、`manifest.json` の `name`・`description` を `__MSG_extName__`・`__MSG_extDescription__` に、`default_locale: "en"`、`icons` を追加する（権限・version は US2 の T017 で変える）。FR-001・003・007
-- [ ] T007 [P] [US1] `PRIVACY.md` を英語・日本語の2節で書く。完了条件: FR-004 の項目（扱うデータ／端末内保存／送信先は Gemini API のみ／開発者のサーバーへ送らない／無料枠では Google の改善に使われうる・人の確認がありうる旨と Gemini API 追加利用規約へのリンク（research R11）／広告・解析・第三者提供なし／問い合わせは `https://github.com/obataka/workspace/issues`）がすべて在り、「個人用」の表記が無い。FR-004・007
-- [ ] T008 [P] [US1] `store/listing.en.md`・`store/listing.ja.md`・`store/screenshots.md` を書く。完了条件: 短い説明（132 文字以内）・詳しい説明・使い方・API キーが必要なことと取得方法・単一用途の説明・各権限の理由（`contextMenus`・`storage`・2つのホスト）が両言語に在る。スクリーンショットの案内に枚数・サイズ（1280×800 または 640×400）・撮る場面・個人情報の注意が在る。FR-005・006・007
+- [x] T002 [US1] TDD: `test/i18n-locales.test.js` を先に書いて落ちるのを見てから、`_locales/en/messages.json` と `_locales/ja/messages.json` を作る（contracts C6 のうち US1 で使うキー: `extName`・`extDescription`・`menuSummarize`・`overlay*`・既存のエラー文）。INV-US1-01・02 を固定。FR-001・002
+- [x] T003 [US1] TDD: `src/content/i18n.js`（クラシック。`globalThis.__ytSummary.t(key, subs)`）を作り、`manifest.json` の YouTube 用 `content_scripts` の先頭に追加する。`test-support/load-classic.js` に `chrome.i18n.getMessage` の差し替えを足し、`test/content-scripts-load.test.js` の期待する読み込み順を更新する。INV-US1-06・07 を固定。FR-002
+- [x] T004 [US1] TDD: `test/no-hardcoded-text.test.js`（INV-US1-03）を先に書き、画面に出る日本語の文字列を `t()` / `chrome.i18n.getMessage` に置き換える。対象: `src/content/overlay.js`（状態表示・見出し・ボタン）・`src/content/player-menu.js`（項目名）・`src/background/service-worker.js`（メニュー名・エラー文）・`src/background/queue.js`（時間切れの文）・`src/shared/overlay-state.js`（既定のエラー文があれば）。検査の対象外: `src/shared/prompt.js`（日本語の指示文は意図したもの）、`console.*` の引数（開発者向け）、US2 の T017 で削除する `src/background/engines/gemini-tab.js`・`src/content/gemini-driver.js`。既存テストが日本語の文言を照合している箇所は、文言キーの照合へ直す（件数は減らさない）。FR-002
+- [x] T005 [US1] TDD: `test/icons.test.js`（INV-US1-05）を先に書き、`tools/make-icons.mjs`（Node 標準の `zlib` だけで PNG を書き出す。research R9 の図案）を作って `icons/icon16.png`・`icon32.png`・`icon48.png`・`icon128.png` を生成してコミットする。FR-003
+- [x] T006 [US1] TDD: `test/manifest.test.js` に INV-US1-04 を先に書き、`manifest.json` の `name`・`description` を `__MSG_extName__`・`__MSG_extDescription__` に、`default_locale: "en"`、`icons` を追加する（権限・version は US2 の T017 で変える）。FR-001・003・007
+- [x] T007 [P] [US1] `PRIVACY.md` を英語・日本語の2節で書く。完了条件: FR-004 の項目（扱うデータ／端末内保存／送信先は Gemini API のみ／開発者のサーバーへ送らない／無料枠では Google の改善に使われうる・人の確認がありうる旨と Gemini API 追加利用規約へのリンク（research R11）／広告・解析・第三者提供なし／問い合わせは `https://github.com/obataka/workspace/issues`）がすべて在り、「個人用」の表記が無い。FR-004・007
+- [x] T008 [P] [US1] `store/listing.en.md`・`store/listing.ja.md`・`store/screenshots.md` を書く。完了条件: 短い説明（132 文字以内）・詳しい説明・使い方・API キーが必要なことと取得方法・単一用途の説明・各権限の理由（`contextMenus`・`storage`・2つのホスト）が両言語に在る。スクリーンショットの案内に枚数・サイズ（1280×800 または 640×400）・撮る場面・個人情報の注意が在る。FR-005・006・007
 
 **初物**: なし（言語・ランタイム・ビルド環境は既存のまま。クラウドリソース・デプロイなし）
 
@@ -75,17 +75,17 @@ Phase 2（Foundational）は無い（両ストーリーとも既存の verify・
 
 ### Implementation for User Story 2（各タスク内でテスト先行）
 
-- [ ] T009 [P] [US2] TDD: `test/settings.test.js` を先に書き、`src/shared/settings.js`（保存先を引数で受ける `createSettings(storage, getUILanguage)`。`getApiKey`・`setApiKey`・`clearApiKey`・`getSummaryLanguage`・`setSummaryLanguage`）を作る。data-model.md の「利用者設定」。INV-US2-01・02。FR-008・015
-- [ ] T010 [P] [US2] TDD: `test/api-error.test.js` を先に書き、`src/background/engines/api-error.js`（`classifyHttpError(status, bodyText)`・`classifyFetchError(error)`）を作る。research R3 の表のとおり。INV-US2-03。FR-014
-- [ ] T011 [P] [US2] TDD: `test/prompt-language.test.js` を先に書き、`src/shared/prompt.js` の `buildPrompt(videoUrl, language = "ja")` に英語の指示文を足す（区切りは両言語とも「【詳細】」。research R7）。既存の `test/prompt-parse.test.js` は変えずに通ること。INV-US2-09。FR-015
-- [ ] T012 [US2] TDD: `test/gemini-api.test.js`（`fetch` を模擬）を先に書き、`src/background/engines/gemini-api.js`（`summarize`・`testKey`。contracts C1・C2、モデルは定数1か所）を作り、`src/background/engines/engine.js` の契約の説明を更新する。T010 に依存。INV-US2-04〜08。FR-009・011・012・014・019
-- [ ] T013 [P] [US2] TDD: `test/keep-alive.test.js` を先に書き、`src/background/keep-alive.js`（`withKeepAlive(fn, {intervalMs, ping})`。research R5）を作る。INV-US2-10
-- [ ] T014 [US2] TDD: `test/overlay-state.test.js` に追記してから、`src/shared/overlay-state.js` の `error` に `code`・`action` を持たせ、`src/content/overlay.js` に「設定を開く」ボタン（`action === "open-options"` のときだけ）、`src/content/youtube.js` に `{type:"open-options"}` の送信を足す。文言は `_locales` に追記。INV-US2-11。FR-013
-- [ ] T015 [US2] TDD: `test/error-display.test.js`・`test/summary-flow.test.js` を先に書き、`src/background/error-display.js`（contracts C4 の code → 文言キー・action）と `src/background/summary-flow.js`（`createSummaryFlow({settings, cache, queue, engine, send, t})`。plan「主な処理の流れ」1・2）を作る。T009・T012・T013・T014 に依存。INV-US2-11〜13・17〜19。FR-012〜015・018・019
-- [ ] T016 [US2] `src/background/service-worker.js` を `summary-flow.js` に配線し直す（エンジンを `gemini-api.js` に、キャッシュ・キューは既存を流用、`{type:"open-options"}` を既存の `summarize` と同じ送り手検証で受けて `chrome.runtime.openOptionsPage()`）。TDD: `test/manifest.test.js` に INV-US2-15 の `src/` 側の検査（`src/` が旧エンジン2ファイルを参照しない）を先に書き、配線の変更で `service-worker.js` からの参照が消えて緑になるのを見る（manifest 側の検査は T017 で足す）。FR-011・013・018
-- [ ] T017 [US2] TDD: `test/manifest.test.js` に INV-US2-14 と INV-US2-15 の manifest 側の検査を先に書き、`src/background/engines/gemini-tab.js`・`src/content/gemini-driver.js` を削除し、`manifest.json` の `permissions` を `["contextMenus","storage"]`、`host_permissions` を2つに、gemini.google.com の `content_scripts` を削除、`options_page` を追加、`version` を `1.0.0` にする（contracts C7・research R8）。FR-016・017
-- [ ] T018 [US2] TDD: `test/options-page.test.js`（静的検査）を先に書き、`src/options/options.html`・`src/options/options.js` を作る（キーの入力〔既定は伏せ字〕・保存・削除・テスト〔`testKey`、結果4種の表示〕・出力言語の選択・3ステップの案内と Google AI Studio へのリンク `https://aistudio.google.com/apikey`）。文言は `data-i18n` で流し込む。INV-US2-16。FR-008〜010・015・019
-- [ ] T019 [US2] `README.md` を公開版の内容（BYOK の設定手順・権限・PRIVACY.md と store/ への案内。個人版の Gemini 画面操作の記述を削除）へ書き換える。完了条件: README に gemini.google.com・「個人用」の記述が無く、設定手順が quickstart Q2〜Q3 と一致する。FR-007
+- [x] T009 [P] [US2] TDD: `test/settings.test.js` を先に書き、`src/shared/settings.js`（保存先を引数で受ける `createSettings(storage, getUILanguage)`。`getApiKey`・`setApiKey`・`clearApiKey`・`getSummaryLanguage`・`setSummaryLanguage`）を作る。data-model.md の「利用者設定」。INV-US2-01・02。FR-008・015
+- [x] T010 [P] [US2] TDD: `test/api-error.test.js` を先に書き、`src/background/engines/api-error.js`（`classifyHttpError(status, bodyText)`・`classifyFetchError(error)`）を作る。research R3 の表のとおり。INV-US2-03。FR-014
+- [x] T011 [P] [US2] TDD: `test/prompt-language.test.js` を先に書き、`src/shared/prompt.js` の `buildPrompt(videoUrl, language = "ja")` に英語の指示文を足す（区切りは両言語とも「【詳細】」。research R7）。既存の `test/prompt-parse.test.js` は変えずに通ること。INV-US2-09。FR-015
+- [x] T012 [US2] TDD: `test/gemini-api.test.js`（`fetch` を模擬）を先に書き、`src/background/engines/gemini-api.js`（`summarize`・`testKey`。contracts C1・C2、モデルは定数1か所）を作り、`src/background/engines/engine.js` の契約の説明を更新する。T010 に依存。INV-US2-04〜08。FR-009・011・012・014・019
+- [x] T013 [P] [US2] TDD: `test/keep-alive.test.js` を先に書き、`src/background/keep-alive.js`（`withKeepAlive(fn, {intervalMs, ping})`。research R5）を作る。INV-US2-10
+- [x] T014 [US2] TDD: `test/overlay-state.test.js` に追記してから、`src/shared/overlay-state.js` の `error` に `code`・`action` を持たせ、`src/content/overlay.js` に「設定を開く」ボタン（`action === "open-options"` のときだけ）、`src/content/youtube.js` に `{type:"open-options"}` の送信を足す。文言は `_locales` に追記。INV-US2-11。FR-013
+- [x] T015 [US2] TDD: `test/error-display.test.js`・`test/summary-flow.test.js` を先に書き、`src/background/error-display.js`（contracts C4 の code → 文言キー・action）と `src/background/summary-flow.js`（`createSummaryFlow({settings, cache, queue, engine, send, t})`。plan「主な処理の流れ」1・2）を作る。T009・T012・T013・T014 に依存。INV-US2-11〜13・17〜19。FR-012〜015・018・019
+- [x] T016 [US2] `src/background/service-worker.js` を `summary-flow.js` に配線し直す（エンジンを `gemini-api.js` に、キャッシュ・キューは既存を流用、`{type:"open-options"}` を既存の `summarize` と同じ送り手検証で受けて `chrome.runtime.openOptionsPage()`）。TDD: `test/manifest.test.js` に INV-US2-15 の `src/` 側の検査（`src/` が旧エンジン2ファイルを参照しない）を先に書き、配線の変更で `service-worker.js` からの参照が消えて緑になるのを見る（manifest 側の検査は T017 で足す）。FR-011・013・018
+- [x] T017 [US2] TDD: `test/manifest.test.js` に INV-US2-14 と INV-US2-15 の manifest 側の検査を先に書き、`src/background/engines/gemini-tab.js`・`src/content/gemini-driver.js` を削除し、`manifest.json` の `permissions` を `["contextMenus","storage"]`、`host_permissions` を2つに、gemini.google.com の `content_scripts` を削除、`options_page` を追加、`version` を `1.0.0` にする（contracts C7・research R8）。FR-016・017
+- [x] T018 [US2] TDD: `test/options-page.test.js`（静的検査）を先に書き、`src/options/options.html`・`src/options/options.js` を作る（キーの入力〔既定は伏せ字〕・保存・削除・テスト〔`testKey`、結果4種の表示〕・出力言語の選択・3ステップの案内と Google AI Studio へのリンク `https://aistudio.google.com/apikey`）。文言は `data-i18n` で流し込む。INV-US2-16。FR-008〜010・015・019
+- [x] T019 [US2] `README.md` を公開版の内容（BYOK の設定手順・権限・PRIVACY.md と store/ への案内。個人版の Gemini 画面操作の記述を削除）へ書き換える。完了条件: README に gemini.google.com・「個人用」の記述が無く、設定手順が quickstart Q2〜Q3 と一致する。FR-007
 
 **初物**: 1つ ─ 初めての外部 API（Gemini API）との疎通確認（quickstart Q2b〜Q4。モデルの無料枠・無効キーのステータス・英語の区切りが、そこで初めて判明する）
 

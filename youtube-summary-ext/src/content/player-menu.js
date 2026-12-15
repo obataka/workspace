@@ -30,7 +30,7 @@
       icon.className = "ytp-menuitem-icon";
       const label = doc.createElement("div");
       label.className = "ytp-menuitem-label";
-      label.textContent = "要約";
+      label.textContent = globalThis.__ytSummary.t("menuSummarize");
       const content = doc.createElement("div");
       content.className = "ytp-menuitem-content";
       item.append(icon, label, content);

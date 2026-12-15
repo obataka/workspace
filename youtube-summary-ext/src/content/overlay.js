@@ -5,15 +5,15 @@
 // クラシックスクリプト。manifest で position.js・overlay-state.js の後に読み込まれる（直接並べる理由は shared/position.js の冒頭）。
 
 (() => {
-  const { clampPosition, initialState, reduce } = globalThis.__ytSummary;
+  const { clampPosition, initialState, reduce, t } = globalThis.__ytSummary;
 
   const WIDTH = 380;
 
+  // .box: 見出し(.head)を固定し本文(.body)だけをスクロールさせるため、枠自体はスクロールさせず縦flexにする。
   const STYLE = `
   :host { all: initial; }
   .box {
     position: fixed; z-index: 2147483647; width: ${WIDTH}px; max-height: 60vh;
-    /* 見出し(.head)を固定し本文(.body)だけをスクロールさせるため、枠自体はスクロールさせず縦flexにする */
     display: flex; flex-direction: column; overflow: hidden;
     box-sizing: border-box; padding: 10px 12px 12px; border-radius: 10px;
     font: 14px/1.6 system-ui, "Hiragino Sans", "Yu Gothic UI", sans-serif;
@@ -28,6 +28,7 @@
   .close:hover { opacity: .6; }
   .status { opacity: .8; }
   .error { color: #c62828; white-space: pre-wrap; }
+  .action { margin-top: 8px; padding: 4px 10px; border: 1px solid currentColor; border-radius: 6px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
   @media (prefers-color-scheme: dark) { .error { color: #ff8a80; } }
   ul { margin: 0 0 8px; padding-left: 1.2em; }
   details summary { cursor: pointer; opacity: .85; }
@@ -101,18 +102,25 @@
   function renderBody() {
     const body = el("div", "body");
     if (state.phase === "waiting") {
-      body.append(el("div", "status", "順番待ち…（前の要約が終わると始まります）"));
+      body.append(el("div", "status", t("overlayWaiting")));
     } else if (state.phase === "running") {
-      body.append(el("div", "status", "生成中…（数十秒かかります）"));
+      body.append(el("div", "status", t("overlayRunning")));
     } else if (state.phase === "error") {
-      body.append(el("div", "error", state.message ?? "エラーが発生しました"));
+      body.append(el("div", "error", state.message ?? t("errorUnknown")));
+      if (state.action === "open-options") {
+        // キーが未設定・無効のとき、設定ページへ1クリックで移れるようにする（spec FR-013）。設定ページはコンテンツスクリプトから直接は開けないので、youtube.js 経由で依頼する。
+        const button = el("button", "action", t("overlayOpenOptions"));
+        button.type = "button";
+        button.addEventListener("click", () => globalThis.__ytSummary.openOptions());
+        body.append(button);
+      }
     } else if (state.phase === "done" && state.result?.kind === "split") {
       const list = el("ul");
       state.result.summaryLines.forEach((line) => list.append(el("li", undefined, line)));
       body.append(list);
       if (state.result.detail) {
         const details = el("details");
-        details.append(el("summary", undefined, "詳細を見る"), el("div", "detail", state.result.detail));
+        details.append(el("summary", undefined, t("overlayShowDetail")), el("div", "detail", state.result.detail));
         body.append(details);
       }
     } else if (state.phase === "done") {
@@ -132,9 +140,9 @@
     const head = el("div", "head");
     const close = el("button", "close", "×");
     close.type = "button";
-    close.title = "閉じる";
+    close.title = t("overlayClose");
     close.addEventListener("click", () => dispatch({ type: "close" }));
-    head.append(el("span", undefined, "動画の要約"), close);
+    head.append(el("span", undefined, t("overlayTitle")), close);
     boxEl.replaceChildren(head, renderBody());
     place();
   }

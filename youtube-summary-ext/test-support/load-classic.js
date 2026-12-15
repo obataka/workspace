@@ -6,10 +6,11 @@ import vm from "node:vm";
 /**
  * 指定したソースを、新しい実行環境で順に実行し、公開された __ytSummary を返す。
  * @param {string[]} relativePaths プロジェクトルートからの相対パス
+ * @param {Record<string, any>} [globals] 実行環境に置く値（chrome の代わりなど）
  * @returns {Record<string, Function>} 公開された関数
  */
-export function loadClassic(relativePaths) {
-  const context = vm.createContext({});
+export function loadClassic(relativePaths, globals = {}) {
+  const context = vm.createContext({ ...globals });
   for (const path of relativePaths) {
     vm.runInContext(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"), context);
   }

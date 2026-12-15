@@ -1,0 +1,134 @@
+{
+  "extName": {
+    "message": "YouTube 右クリック要約",
+    "description": "Chrome とウェブストアに表示する拡張機能の名前"
+  },
+  "extDescription": {
+    "message": "YouTube の動画を右クリックすると、AI による短い要約を小窓で表示します。ご自身の無料の Gemini API キーで動作します。",
+    "description": "拡張機能の説明（132 文字以内）"
+  },
+  "menuSummarize": {
+    "message": "要約",
+    "description": "右クリックメニューと YouTube のプレーヤーのメニューの項目"
+  },
+  "overlayTitle": {
+    "message": "動画の要約",
+    "description": "小窓の見出し"
+  },
+  "overlayClose": {
+    "message": "閉じる",
+    "description": "閉じるボタンのツールチップ"
+  },
+  "overlayWaiting": {
+    "message": "順番待ち…（前の要約が終わると始まります）"
+  },
+  "overlayRunning": {
+    "message": "生成中…（数十秒かかります）"
+  },
+  "overlayShowDetail": {
+    "message": "詳細を見る"
+  },
+  "errorNotVideo": {
+    "message": "動画のリンクではないため、要約できません"
+  },
+  "errorTimeout": {
+    "message": "時間切れになりました。時間をおいて再試行してください"
+  },
+  "errorUnknown": {
+    "message": "エラーが発生しました"
+  },
+  "overlayOpenOptions": {
+    "message": "設定を開く",
+    "description": "小窓のボタン。オプションページを開く"
+  },
+  "errorNoApiKey": {
+    "message": "Gemini API キーが未設定です。設定を開いて、無料のキーを登録してください"
+  },
+  "errorInvalidKey": {
+    "message": "Gemini API キーが無効です。設定でキーを確認してください"
+  },
+  "errorKeyDenied": {
+    "message": "この Gemini API キーでは API を使えません（無効化・制限の可能性があります）。設定でキーを確認してください"
+  },
+  "errorQuota": {
+    "message": "Gemini API の利用上限に達しました。時間をおいて再試行してください"
+  },
+  "errorVideoUnsupported": {
+    "message": "この動画は要約できません（非公開・長すぎる・ライブ配信など）"
+  },
+  "errorNetwork": {
+    "message": "Gemini API に接続できませんでした。接続を確認して再試行してください"
+  },
+  "optionsTitle": {
+    "message": "YouTube 右クリック要約 — 設定"
+  },
+  "optionsKeyHeading": {
+    "message": "Gemini API キー"
+  },
+  "optionsStep1": {
+    "message": "1. Google AI Studio を開き、Google アカウントでログインする:"
+  },
+  "optionsStep1Link": {
+    "message": "無料の API キーを取得"
+  },
+  "optionsStep2": {
+    "message": "2. 「API キーを作成」を押し、キーをコピーする（クレジットカードは不要）"
+  },
+  "optionsStep3": {
+    "message": "3. 下の欄に貼り付けて「保存」を押し、「テスト」で確かめる"
+  },
+  "optionsKeyLabel": {
+    "message": "API キー"
+  },
+  "optionsShow": {
+    "message": "表示"
+  },
+  "optionsHide": {
+    "message": "隠す"
+  },
+  "optionsSave": {
+    "message": "保存"
+  },
+  "optionsClear": {
+    "message": "キーを削除"
+  },
+  "optionsTest": {
+    "message": "テスト"
+  },
+  "optionsSaved": {
+    "message": "保存しました"
+  },
+  "optionsCleared": {
+    "message": "キーを削除しました"
+  },
+  "optionsTesting": {
+    "message": "テスト中…"
+  },
+  "optionsTestOk": {
+    "message": "使用可能です"
+  },
+  "optionsTestInvalid": {
+    "message": "キーが無効か、Gemini API を使う権限がありません"
+  },
+  "optionsTestQuota": {
+    "message": "キーは有効ですが、利用上限に達しています。時間をおいて再試行してください"
+  },
+  "optionsTestNetwork": {
+    "message": "Gemini API に接続できませんでした。接続を確認して再試行してください"
+  },
+  "optionsPrivacyNote": {
+    "message": "キーはこの端末にだけ保存し、Google の Gemini API にだけ送ります。無料枠では、送信内容が Google の製品改善に使われることがあります。"
+  },
+  "optionsLanguageHeading": {
+    "message": "要約の言語"
+  },
+  "optionsLanguageLabel": {
+    "message": "要約を書く言語"
+  },
+  "optionsLanguageEn": {
+    "message": "英語"
+  },
+  "optionsLanguageJa": {
+    "message": "日本語"
+  }
+}
