@@ -7,6 +7,11 @@ import { summarize, testKey, MODEL } from "../src/background/engines/gemini-api.
 const KEY = "test-key-SECRET-123";
 const VIDEO = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
 
+test("INV-US2-04: 使うモデルは gemini-3.5-flash-lite", () => {
+  // gemini-4-hydrogen は混雑で 503 が続き、キーのテストすら通らなかった（2026-12-16 実測）。plan research R1 の代替へ替えた。
+  assert.strictEqual(MODEL, "gemini-3.5-flash-lite");
+});
+
 /**
  * 受けた要求を記録し、決めた応答を返す偽の fetch。
  * @param {{status?: number, body?: any}} [response] 返す応答
@@ -98,4 +103,10 @@ test("INV-US2-08: testKey は動画を含まない短い要求を、同じモデ
 
 test("INV-US2-08: testKey は失敗を分類して投げる（無効なキー）", async () => {
   await assert.rejects(testKey(KEY, { fetch: fakeFetch({ status: 401, body: "" }) }), { code: "INVALID_KEY" });
+});
+
+test("INV-US2-07: 混雑の 503 は、testKey・summarize のどちらも UNAVAILABLE で投げる", async () => {
+  const busy = () => fakeFetch({ status: 503, body: '{"error":{"code":503,"status":"UNAVAILABLE"}}' });
+  await assert.rejects(testKey(KEY, { fetch: busy() }), { code: "UNAVAILABLE" });
+  await assert.rejects(summarize(VIDEO, { apiKey: KEY, language: "ja", timeoutMs: 1000, fetch: busy() }), { code: "UNAVAILABLE" });
 });

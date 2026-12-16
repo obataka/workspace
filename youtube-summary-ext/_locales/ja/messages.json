@@ -59,6 +59,9 @@
   "errorNetwork": {
     "message": "Gemini API に接続できませんでした。接続を確認して再試行してください"
   },
+  "errorUnavailable": {
+    "message": "Gemini API が混雑しています。時間をおいて再試行してください"
+  },
   "optionsTitle": {
     "message": "YouTube 右クリック要約 — 設定"
   },
@@ -115,6 +118,9 @@
   },
   "optionsTestNetwork": {
     "message": "Gemini API に接続できませんでした。接続を確認して再試行してください"
+  },
+  "optionsTestUnavailable": {
+    "message": "Gemini API が混雑しています。時間をおいて再試行してください"
   },
   "optionsPrivacyNote": {
     "message": "キーはこの端末にだけ保存し、Google の Gemini API にだけ送ります。無料枠では、送信内容が Google の製品改善に使われることがあります。"

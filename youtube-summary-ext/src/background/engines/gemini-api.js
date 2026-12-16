@@ -4,8 +4,8 @@ import { EngineError } from "./engine.js";
 import { classifyFetchError, classifyHttpError } from "./api-error.js";
 import { buildPrompt } from "../../shared/prompt.js";
 
-/** 使うモデル（plan research R1。無料枠で使えなければ gemini-3.5-flash-lite に替える。T020 で確認）。 */
-export const MODEL = "gemini-4-hydrogen";
+/** 使うモデル（plan research R1 の代替）。gemini-4-hydrogen は混雑による 503 が続き、キーのテストも通らなかったため替えた（2026-12-16）。 */
+export const MODEL = "gemini-3.5-flash-lite";
 const ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
 /** 設定ページの「テスト」の上限（plan Technical Context）。 */
 const TEST_TIMEOUT_MS = 15000;

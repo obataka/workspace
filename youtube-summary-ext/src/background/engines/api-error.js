@@ -5,6 +5,8 @@ import { EngineError } from "./engine.js";
 
 /** 旧来の「無効なキー＝400」の本文に現れる語。 */
 const KEY_PROBLEM = /API[ _]?key/i;
+/** Google 側の一時的な障害として扱うステータス。501（未実装）などは再試行しても直らないため含めない。 */
+const TEMPORARY_SERVER_ERRORS = new Set([500, 502, 503, 504]);
 
 /**
  * HTTP の失敗応答を分類する。
@@ -18,6 +20,8 @@ export function classifyHttpError(status, bodyText) {
   if (status === 403) return new EngineError("KEY_DENIED", message);
   if (status === 429) return new EngineError("QUOTA", message);
   if (status === 400 || status === 404) return new EngineError("VIDEO_UNSUPPORTED", message);
+  // 混雑（503 UNAVAILABLE）などの Google 側の一時的な障害。通信の問題（NETWORK）と見せず、再試行を案内する。
+  if (TEMPORARY_SERVER_ERRORS.has(status)) return new EngineError("UNAVAILABLE", message);
   return new EngineError("NETWORK", message);
 }
 

@@ -59,6 +59,9 @@
   "errorNetwork": {
     "message": "Could not reach the Gemini API. Check your connection and try again."
   },
+  "errorUnavailable": {
+    "message": "The Gemini API is busy right now. Please wait a while and try again."
+  },
   "optionsTitle": {
     "message": "Right-Click Summary for YouTube — Settings"
   },
@@ -115,6 +118,9 @@
   },
   "optionsTestNetwork": {
     "message": "Could not reach the Gemini API. Check your connection and try again."
+  },
+  "optionsTestUnavailable": {
+    "message": "The Gemini API is busy right now. Please wait a while and try again."
   },
   "optionsPrivacyNote": {
     "message": "Your key is stored only on this device and is sent only to Google's Gemini API. On the free tier, Google may use submitted content to improve its products."

@@ -11,6 +11,7 @@
 - 2026-12-07 ストア公開版（specs/001-store-release-byok）Phase1 承認・US1/US2 着手
 - 2026-12-07 ストア公開版 US1（掲載準備）完了
 - 2026-12-07 ストア公開版 US2（BYOK 移行）完了・T020（利用者の手動確認）待ち
+- 2026-12-16 公開版 1.0.0 の「接続できない」障害の修正（1.0.1。モデル差し替え・混雑の表示）
 
 ## 2026-11-25 Phase1 承認（介入ポイント1）
 
@@ -102,3 +103,13 @@
 - レビュー（story-review・Solo）: ①の指摘 R1〜R9 を修正（`bcd5853`）。③simplify は④で Important（設定の戻り値を固定するテストが無い）が出たため規則どおり破棄。Critical・Important の残りなし
 - 結果: テスト 114 件 pass（66 → 114）。実 API への通信は未実施
 - 次: T020 ─ 利用者が quickstart の手動確認（Q0〜Q6）を行い、R1（Hydrogen の無料枠）・R3（無効キーのステータス）・R7（英語の区切り）・Q2c（AI Studio のリンク）・Q1（setAccessLevel）の結果を research.md に追記する
+
+## 2026-12-16 公開版 1.0.0 の「接続できない」障害の修正（1.0.1）
+
+- 飛び込み（Orca 経由の調査依頼）／ブランチ `fix/gemini-503` ／起点 `bcd3a39` ／設計はチャットで承認（2026-12-16）
+- 原因: `gemini-4-hydrogen` が混雑で 503 `UNAVAILABLE` を返し、`api-error.js` が 5xx を `NETWORK` に分類していたため「接続できません」と表示された。同じキーで `gemini-3.5-flash-lite` は 200（設定ページの Console で実測）
+- ★未指定の判断: ①モデルは flash-lite に固定（503 時だけ切り替える案は不採用）②500・502・503・504 を新コード `UNAVAILABLE`（501・505 等は `NETWORK` のまま）③自動の再試行はしない（R3 を維持）
+- 不変条件: `INV-US2-03`（5xx の分類）・`INV-US2-04`（モデル＝flash-lite）・`INV-US2-11`（9種のコード）・`INV-US2-16`（テストの5種の表示）。tasks.md・contracts C2/C4/C6/C7・research R1/R3・spec FR-009 を更新
+- レビュー: code-reviewer で Critical 0・Important 4（設計文書の未更新・ID と定義の不一致・5xx の範囲・en 文言の断定）→ すべて修正。Minor の「testResultKey の全戻り値の辞書照合」は持ち越し
+- 結果: テスト 117 件 pass。`youtube-summary-ext-v1.0.1.zip` を作成（ファイル構成は 1.0.0 と同じ）
+- 次: 利用者が 1.0.1 の zip をストアへ再提出する。T020 の残り（R3 の無効キーのステータス・R7・Q2c・Q1）は未確認のまま
