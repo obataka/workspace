@@ -1,6 +1,6 @@
 # Chrome Web Store listing (English)
 
-Applies to version 1.0.0 (after the BYOK engine migration). Paste each section into the matching field of the Developer Dashboard.
+Applies to version 1.0.1 (after the BYOK engine migration). Paste each section into the matching field of the Developer Dashboard.
 
 ## Name
 

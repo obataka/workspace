@@ -61,6 +61,6 @@ test("INV-US2-15: manifest.json は削除した旧エンジンを参照せず、
   assert.ok(!existsSync(new URL("../src/content/gemini-driver.js", import.meta.url)));
 });
 
-test("INV-US2-14: 公開版の版は 1.0.0", () => {
-  assert.strictEqual(manifest.version, "1.0.0");
+test("INV-US2-14: 公開版の版は 1.0.1", () => {
+  assert.strictEqual(manifest.version, "1.0.1");
 });
