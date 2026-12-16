@@ -19,13 +19,13 @@ test("INV-US2-03: キーに触れないその他の 400 と 404 は VIDEO_UNSUPP
   assert.strictEqual(classifyHttpError(404, "").code, "VIDEO_UNSUPPORTED");
 });
 
-test("INV-US2-03: 5xx（モデルの混雑など Google 側の一時的な障害）は UNAVAILABLE", () => {
+test("INV-US2-03: 500・502・503・504（モデルの混雑など Google 側の一時的な障害）は UNAVAILABLE", () => {
   // 実測: 混雑時の gemini-4-hydrogen は 503 {"status":"UNAVAILABLE"} を返した。通信の問題と見せないため NETWORK と分ける。
   for (const status of [500, 502, 503, 504]) assert.strictEqual(classifyHttpError(status, "").code, "UNAVAILABLE", String(status));
 });
 
-test("INV-US2-03: それ以外の想定外のステータスは NETWORK", () => {
-  assert.strictEqual(classifyHttpError(418, "").code, "NETWORK");
+test("INV-US2-03: それ以外の想定外のステータス（501・505 などの 5xx を含む）は NETWORK", () => {
+  for (const status of [418, 499, 501, 505]) assert.strictEqual(classifyHttpError(status, "").code, "NETWORK", String(status));
 });
 
 test("INV-US2-03: fetch の例外（オフライン等）は NETWORK、中断は TIMEOUT", () => {

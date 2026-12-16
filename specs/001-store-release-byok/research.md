@@ -4,10 +4,11 @@
 
 ## R1. 使うモデル
 
-- **Decision**: `gemini-4-hydrogen` を定数で固定する（`gemini-api.js` の1か所）。利用者の決定（2026-12-07。当初案の `gemini-3.5-flash-lite` から変更）
+- **Decision**: `gemini-3.5-flash-lite` を定数で固定する（`gemini-api.js` の1か所）。2026-12-16 に `gemini-4-hydrogen` から差し替えた（下の「実測」）
 - **Rationale**: モデル一覧で新規プロジェクト向けの推奨に名前が挙がり、動画理解の REST 例もこのモデル宛てで書かれている
 - **Alternatives considered**: `gemini-3.5-flash-lite`（Stable の表示があり推奨にも並ぶ。Hydrogen が無料枠で使えなかった場合の差し替え先）／`gemini-flash-latest`（別名。向き先が変わると無料枠の有無も変わる）
 - **未確認**: Gemini 4 系には Stable/Preview の表示が無い。無料枠で使えるか・上限（RPM・RPD）はモデル一覧に無い（AI Studio のレート制限画面にある）。quickstart Q3 で利用者のキーで実測し、使えなければ `gemini-3.5-flash-lite` へ定数を差し替える
+- **実測（2026-12-16・ストア公開版 1.0.0）**: 同じキーで `gemini-4-hydrogen` は 503 `UNAVAILABLE`（"This model is currently experiencing high demand"）、`gemini-3.5-flash-lite` は 200。設定ページのテストが通らなかったため、1.0.1 で flash-lite に替えた
 
 ## R2. 動画の渡し方
 
@@ -27,7 +28,8 @@
 | 429 | `QUOTA` | 利用上限に達した。時間をおいて再試行 |
 | その他の 400・404 | `VIDEO_UNSUPPORTED` | この動画は要約できない（非公開・長すぎる等） |
 | 200 だが本文の候補が無い・テキストが空（安全フィルタ等） | `VIDEO_UNSUPPORTED` | 同上 |
-| 5xx・`fetch` の例外（オフライン等） | `NETWORK` | 通信エラー |
+| 500・502・503・504（モデルの混雑など） | `UNAVAILABLE` | 混雑している。時間をおいて再試行（2026-12-16 追加。それまでは `NETWORK` で「接続できない」と出ていた） |
+| その他のステータス・`fetch` の例外（オフライン等） | `NETWORK` | 通信エラー |
 | 中断（120 秒） | `TIMEOUT` | 時間切れ |
 
 - **Rationale**: エラー本文の形はドキュメント間で一致しない（`api-errors` は Interactions API の `{"error":{"code":"authentication",...}}`、トラブルシューティングは `403 PERMISSION_DENIED` 等）。ステータスは両方で一貫しているため主にする。旧来の「無効なキー＝400」にも本文の文言で対応する

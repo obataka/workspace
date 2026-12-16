@@ -63,7 +63,7 @@ Phase 2（Foundational）は無い（両ストーリーとも既存の verify・
 
 ## Phase 4: User Story 2 - BYOK（利用者の Gemini API キー）で要約する (Priority: P1)
 
-**Goal**: 要約方式を Gemini API（`gemini-4-hydrogen`、動画 URL を `file_data` で渡す）へ置き換え、設定ページ・未設定時の案内・失敗の分類・権限の削減を行う（FR-008〜020）
+**Goal**: 要約方式を Gemini API（`gemini-3.5-flash-lite`。当初は `gemini-4-hydrogen`、動画 URL を `file_data` で渡す）へ置き換え、設定ページ・未設定時の案内・失敗の分類・権限の削減を行う（FR-008〜020）
 
 **Independent Test**: 設定ページでキーを保存・テストし、右クリックから要約が出る。未設定・無効キー・上限超過で原因とボタンが出る（quickstart Q1〜Q6）。自動テストは `fetch` を模擬する
 
@@ -93,8 +93,8 @@ Phase 2（Foundational）は無い（両ストーリーとも既存の verify・
 
 - [ ] `INV-US2-01` `settings` が、API キーの前後の空白を除いて保存し、空白だけのキーは保存せず削除として扱うこと
 - [ ] `INV-US2-02` `settings` の出力言語が、未設定または想定外の値のとき、UI 言語が `ja` で始まれば `ja`、それ以外は `en` になること
-- [ ] `INV-US2-03` `api-error` が、research R3 の表のとおりに分類すること（401／400＋キーの文言 → `INVALID_KEY`、403 → `KEY_DENIED`、429 → `QUOTA`、他の 400・404 → `VIDEO_UNSUPPORTED`、5xx・通信例外 → `NETWORK`）
-- [ ] `INV-US2-04` `gemini-api` の要求が、contracts C2 の URL・メソッド・本文の形を持ち、`file_uri` が受け取った `videoUrl` そのものであること
+- [ ] `INV-US2-03` `api-error` が、research R3 の表のとおりに分類すること（401／400＋キーの文言 → `INVALID_KEY`、403 → `KEY_DENIED`、429 → `QUOTA`、他の 400・404 → `VIDEO_UNSUPPORTED`、500・502・503・504 → `UNAVAILABLE`、その他・通信例外 → `NETWORK`）
+- [ ] `INV-US2-04` `gemini-api` の要求が、contracts C2 の URL（モデルは定数 `MODEL`＝`gemini-3.5-flash-lite`）・メソッド・本文の形を持ち、`file_uri` が受け取った `videoUrl` そのものであること
 - [ ] `INV-US2-05` `gemini-api` が、API キーを `x-goog-api-key` ヘッダにだけ載せ、URL に含めないこと
 - [ ] `INV-US2-06` `gemini-api` が、`timeoutMs` を過ぎた要求を中断し `TIMEOUT` を投げること
 - [ ] `INV-US2-07` `gemini-api` が投げるエラーの文に、API キーの文字列が含まれないこと
