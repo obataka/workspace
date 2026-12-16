@@ -5,6 +5,11 @@ import assert from "node:assert";
 import { summarize, testKey, MODEL } from "../src/background/engines/gemini-api.js";
 
 const KEY = "test-key-SECRET-123";
+
+test("INV-US2-04: 使うモデルは gemini-3.5-flash-lite", () => {
+  // gemini-4-hydrogen は混雑で 503 が続き、キーのテストすら通らなかった（2026-12-16 実測）。plan research R1 の代替へ替えた。
+  assert.strictEqual(MODEL, "gemini-3.5-flash-lite");
+});
 const VIDEO = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
 
 /**
