@@ -18,6 +18,8 @@ export function classifyHttpError(status, bodyText) {
   if (status === 403) return new EngineError("KEY_DENIED", message);
   if (status === 429) return new EngineError("QUOTA", message);
   if (status === 400 || status === 404) return new EngineError("VIDEO_UNSUPPORTED", message);
+  // 混雑（503 UNAVAILABLE）などの Google 側の障害。時間をおけば直るので、通信の問題（NETWORK）と見せない。
+  if (status >= 500) return new EngineError("UNAVAILABLE", message);
   return new EngineError("NETWORK", message);
 }
 

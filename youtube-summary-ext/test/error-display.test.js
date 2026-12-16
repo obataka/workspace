@@ -12,8 +12,8 @@ test("INV-US2-11: action が open-options になるのは NO_API_KEY・INVALID_K
   for (const code of ERROR_CODES) if (!withAction.includes(code)) assert.strictEqual(errorDisplay(code).action, null, code);
 });
 
-test("INV-US2-11: contracts C4 の8種のコードを持ち、未知のコードは errorUnknown・ボタンなし", () => {
-  assert.deepStrictEqual([...ERROR_CODES].sort(), ["INVALID_KEY", "KEY_DENIED", "NETWORK", "NOT_VIDEO", "NO_API_KEY", "QUOTA", "TIMEOUT", "VIDEO_UNSUPPORTED"]);
+test("INV-US2-11: contracts C4 の9種のコードを持ち、未知のコードは errorUnknown・ボタンなし", () => {
+  assert.deepStrictEqual([...ERROR_CODES].sort(), ["INVALID_KEY", "KEY_DENIED", "NETWORK", "NOT_VIDEO", "NO_API_KEY", "QUOTA", "TIMEOUT", "UNAVAILABLE", "VIDEO_UNSUPPORTED"]);
   assert.deepStrictEqual(errorDisplay("SOMETHING_ELSE"), { messageKey: "errorUnknown", action: null });
   assert.deepStrictEqual(errorDisplay(undefined), { messageKey: "errorUnknown", action: null });
 });

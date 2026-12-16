@@ -34,7 +34,13 @@ test("INV-US2-16: manifest の options_page が設定ページを指し、ファ
   assert.ok(existsSync(new URL("../src/options/options.js", import.meta.url)));
 });
 
-test("INV-US2-16: テストの結果は spec FR-009 の4種に対応づける（contracts C4）", () => {
+test("INV-US2-16: テストの結果は spec FR-009 の4種と、Google 側の一時的な障害の計5種に対応づける（contracts C4）", () => {
+  // 混雑（UNAVAILABLE）を「接続できません」に含めると、利用者が接続やキーを疑って時間を失うため分ける。
+  assert.strictEqual(testResultKey("UNAVAILABLE"), "optionsTestUnavailable");
+  for (const lang of ["en", "ja"]) {
+    const dict = JSON.parse(readFileSync(new URL(`../_locales/${lang}/messages.json`, import.meta.url), "utf8"));
+    assert.ok("optionsTestUnavailable" in dict, lang);
+  }
   assert.strictEqual(testResultKey(null), "optionsTestOk");
   assert.strictEqual(testResultKey("INVALID_KEY"), "optionsTestInvalid");
   assert.strictEqual(testResultKey("KEY_DENIED"), "optionsTestInvalid");

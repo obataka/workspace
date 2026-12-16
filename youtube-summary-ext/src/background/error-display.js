@@ -8,6 +8,7 @@ const TABLE = {
   QUOTA: { messageKey: "errorQuota", action: null },
   VIDEO_UNSUPPORTED: { messageKey: "errorVideoUnsupported", action: null },
   NETWORK: { messageKey: "errorNetwork", action: null },
+  UNAVAILABLE: { messageKey: "errorUnavailable", action: null },
   TIMEOUT: { messageKey: "errorTimeout", action: null },
   NOT_VIDEO: { messageKey: "errorNotVideo", action: null },
 };
@@ -17,7 +18,7 @@ const UNKNOWN = { messageKey: "errorUnknown", action: null };
 export const ERROR_CODES = Object.keys(TABLE);
 
 /**
- * 設定ページの「テスト」の結果の文言キー（spec FR-009 の4種。contracts C4）。
+ * 設定ページの「テスト」の結果の文言キー（spec FR-009 の4種と、Google 側の一時的な障害。contracts C4）。
  * testKey は動画を送らないので VIDEO_UNSUPPORTED は想定外の応答として「通信エラー」に含める。
  * @param {string | null} code 失敗コード。成功なら null
  * @returns {string} 文言キー
@@ -26,6 +27,7 @@ export function testResultKey(code) {
   if (code === null) return "optionsTestOk";
   if (code === "INVALID_KEY" || code === "KEY_DENIED") return "optionsTestInvalid";
   if (code === "QUOTA") return "optionsTestQuota";
+  if (code === "UNAVAILABLE") return "optionsTestUnavailable";
   return "optionsTestNetwork";
 }
 
