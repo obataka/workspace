@@ -8,6 +8,7 @@ import { fileURLToPath } from "url";
 
 const TOKEN_FILE = path.join(os.homedir(), ".spotify-mcp", "tokens.json");
 const TIMEOUT_MS = 5 * 60 * 1000;
+const DEFAULT_REDIRECT_URI = "http://127.0.0.1:3000/callback";
 
 const SCOPES = [
   "user-read-private", "user-read-email",
@@ -98,21 +99,28 @@ async function exchangeAndSave(code, { clientId, clientSecret, redirectUri }) {
 }
 
 /**
- * .env から資格情報を読み、ブラウザで Spotify の認可を行ってトークンを保存する。
+ * 環境変数から資格情報を読む。値は scripts/with-secrets.sh（secret-run）がキーチェーンから渡す。
+ * @param {Record<string, string | undefined>} env 環境変数
+ * @returns {{clientId: string, clientSecret: string, redirectUri: string}}
+ * @throws {Error} SPOTIFY_CLIENT_ID か SPOTIFY_CLIENT_SECRET が無い場合
+ */
+export function readCredentials(env) {
+  const missing = ["SPOTIFY_CLIENT_ID", "SPOTIFY_CLIENT_SECRET"].filter((k) => !env[k]);
+  if (missing.length) {
+    throw new Error(`エラー: 環境変数 ${missing.join(" / ")} がありません。scripts/with-secrets.sh 経由で実行してください（例: scripts/with-secrets.sh node scripts/auth.mjs）`);
+  }
+  return {
+    clientId: env.SPOTIFY_CLIENT_ID,
+    clientSecret: env.SPOTIFY_CLIENT_SECRET,
+    redirectUri: env.SPOTIFY_REDIRECT_URI || DEFAULT_REDIRECT_URI,
+  };
+}
+
+/**
+ * 環境変数の資格情報で、ブラウザから Spotify の認可を行ってトークンを保存する。
  */
 async function main() {
-  // Load .env manually
-  const envPath = path.join(path.dirname(fileURLToPath(import.meta.url)), "../.env");
-  const envContent = await fs.readFile(envPath, "utf-8");
-  for (const line of envContent.split("\n")) {
-    const [key, ...rest] = line.split("=");
-    if (key && rest.length) process.env[key.trim()] = rest.join("=").trim();
-  }
-  const creds = {
-    clientId: process.env.SPOTIFY_CLIENT_ID,
-    clientSecret: process.env.SPOTIFY_CLIENT_SECRET,
-    redirectUri: process.env.SPOTIFY_REDIRECT_URI,
-  };
+  const creds = readCredentials(process.env);
 
   const state = crypto.randomBytes(16).toString("hex");
   const authUrl =

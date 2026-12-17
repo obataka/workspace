@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import http from "node:http";
-import { waitForCallback } from "../auth.mjs";
+import { readCredentials, waitForCallback } from "../auth.mjs";
 
 /** 待ち受けを始めるまで待ってから、そのポートの path へ GET し、ステータスコードを返す。 */
 function start(opts) {
@@ -58,4 +58,17 @@ test("INV-SP-03: トークン交換の失敗は 500 を返して失敗し、タ�
 test("INV-SP-04: コールバックが来なければタイムアウトで失敗する", async () => {
   const { done } = start({ state: "s1", onCode: async () => {}, timeoutMs: 30 });
   await assert.rejects(done, /タイムアウト/);
+});
+
+test("INV-SP-05: 資格情報は環境変数から読み、リダイレクト URI は省略時に既定値を使う", () => {
+  // .env ファイルではなく、secret-run が渡す環境変数から読む。
+  assert.deepEqual(readCredentials({ SPOTIFY_CLIENT_ID: "id", SPOTIFY_CLIENT_SECRET: "sec" }), {
+    clientId: "id", clientSecret: "sec", redirectUri: "http://127.0.0.1:3000/callback",
+  });
+  assert.equal(readCredentials({ SPOTIFY_CLIENT_ID: "id", SPOTIFY_CLIENT_SECRET: "sec", SPOTIFY_REDIRECT_URI: "http://127.0.0.1:4000/cb" }).redirectUri, "http://127.0.0.1:4000/cb");
+});
+
+test("INV-SP-06: クライアント ID か Secret が無ければ認可を始める前に失敗する", () => {
+  assert.throws(() => readCredentials({ SPOTIFY_CLIENT_ID: "id" }), /SPOTIFY_CLIENT_SECRET/);
+  assert.throws(() => readCredentials({ SPOTIFY_CLIENT_SECRET: "sec" }), /SPOTIFY_CLIENT_ID/);
 });

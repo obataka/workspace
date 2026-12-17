@@ -50,7 +50,9 @@ $ARGUMENTS = `<開始ページ> <終了ページ> [プレイリスト名]`
 ### 5. 登録（承認されたときだけ）
 
 ```bash
-python3 scripts/run.py --playlist-only "<プレイリスト名>"
+scripts/with-secrets.sh python3 scripts/run.py --playlist-only "<プレイリスト名>"
 ```
+
+資格情報が未登録でエラー（exit 3）になったら、README の「Spotify」の登録手順を案内し、CSV を残したまま終える
 
 実行結果から、追加したアルバム数・トラック数・見つからなかった作品・プレイリストの URL を報告する

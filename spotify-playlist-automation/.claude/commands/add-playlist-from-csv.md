@@ -24,15 +24,17 @@ description: output/playlist.csvの内容をSpotifyプレイリストに追加�
 
 ### 3. スクリプトの実行
 
-以下のコマンドを実行する（プレイリスト名が指定されている場合は引数として渡す）:
+以下のコマンドを実行する（プレイリスト名が指定されている場合は引数として渡す）。Spotify の資格情報はキーチェーンから渡すので、`scripts/with-secrets.sh` 経由で実行する:
 
 ```bash
 # プレイリスト名あり
-python3 scripts/run.py --playlist-only "<プレイリスト名>"
+scripts/with-secrets.sh python3 scripts/run.py --playlist-only "<プレイリスト名>"
 
 # プレイリスト名なし（デフォルト使用）
-python3 scripts/run.py --playlist-only
+scripts/with-secrets.sh python3 scripts/run.py --playlist-only
 ```
+
+- 資格情報が未登録でエラー（exit 3）になったら、ユーザーに README の「Spotify」の登録手順を案内して中断する（値を会話で受け取らない）
 
 > **YouTube Music に追加したい場合**: `--youtube` フラグを追加する
 > ```bash

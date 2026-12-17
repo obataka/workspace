@@ -32,7 +32,8 @@
 | `create_playlist.py` | YouTube Music 版。**既存のプレイリストにだけ**追加する（新規作成はしない） |
 | `auth.mjs` | Spotify の OAuth 認証。ブラウザでログインすると `~/.spotify-mcp/tokens.json` にトークンを保存する（`http://127.0.0.1:3000/callback` で待ち受け、5分でタイムアウト） |
 | `capture_kindle.sh` | Kindle アプリの前面ウィンドウを `input/kindle_<連番>.png` に撮影する。`--next` で次の見開きへめくってから撮影する。終わると元の前面アプリに戻す |
-| `start-spotify-mcp.sh` | `.env` を読み込んで Spotify MCP サーバー（`npx @darrenjaws/spotify-mcp`）を起動する |
+| `with-secrets.sh` | 続けて書いたコマンドを、キーチェーンの Spotify 資格情報（`SPOTIFY_CLIENT_ID` / `SPOTIFY_CLIENT_SECRET`）を環境変数に入れて実行する（`~/.claude/tools/secret-run.mjs` を使う） |
+| `start-spotify-mcp.sh` | `with-secrets.sh` 経由で Spotify MCP サーバー（`npx @darrenjaws/spotify-mcp`）を起動する |
 
 ## セットアップ
 
@@ -51,8 +52,15 @@ pip install ytmusicapi              # YouTube Music へ追加する場合
 Node.js 18 以上が要ります（`auth.mjs` が組み込みの `fetch` を使うため）。
 
 1. Spotify Developer Dashboard でアプリを作り、Redirect URI に `http://127.0.0.1:3000/callback` を登録します。
-2. `.env.example` をもとに、このディレクトリに `.env` を置きます（`SPOTIFY_CLIENT_ID` / `SPOTIFY_CLIENT_SECRET` / `SPOTIFY_REDIRECT_URI`）。`.env` は `.gitignore` 済みです。
-3. `node scripts/auth.mjs` で認証します。アクセストークンの期限が5分以内に切れる場合は、`create_spotify_playlist.py` が `.env` の資格情報で自動更新します。
+2. クライアント ID と Secret を Mac のキーチェーンに登録します。値が会話や履歴に残らないよう、**自分のターミナルで**1回ずつ実行してください（入力は表示されません）。
+   ```bash
+   node ~/.claude/tools/secret-run.mjs --store keychain --project spotify-playlist-automation --put SPOTIFY_CLIENT_ID
+   node ~/.claude/tools/secret-run.mjs --store keychain --project spotify-playlist-automation --put SPOTIFY_CLIENT_SECRET
+   ```
+3. `scripts/with-secrets.sh node scripts/auth.mjs` で認証します。リダイレクト URI は既定で `http://127.0.0.1:3000/callback` です（環境変数 `SPOTIFY_REDIRECT_URI` で変えられます）。
+4. Spotify へ追加するコマンドも `scripts/with-secrets.sh python3 scripts/run.py ...` の形で実行します。アクセストークンの期限が5分以内に切れる場合は、`create_spotify_playlist.py` が環境変数の資格情報で自動更新します。
+
+秘密は `.env` に置きません。以前の `.env` が残っていても、どのスクリプトも読みません（`.gitignore` には残してあります）。
 
 ### Claude API（`extract.py` を使う場合だけ）
 
@@ -76,4 +84,5 @@ Kindle アプリで雑誌を開き、開始ページを含む見開きを表示�
 | `docs/` | 運用手順 | 追跡 |
 | `plan/` `result/` | 過去の計画と結果の記録 | 追跡 |
 | `.planning/` | Claude Code のセッション引き継ぎメモ | 無視（root の .gitignore） |
-| `.env` `browser.json` `headers.txt` `.mcp.json` | 資格情報・端末固有の設定 | 無視 |
+| `browser.json` `headers.txt` `.mcp.json` | 資格情報・端末固有の設定 | 無視 |
+| `scripts/tests/` | テスト（`.claude/verify.sh` で pytest と node:test を両方流す） | 追跡 |
