@@ -1,6 +1,6 @@
 # spotify-playlist-automation
 
-音楽雑誌の新譜レビューから「アーティスト名・アルバム名」の一覧（CSV）を作り、そのアルバムの全トラックを Spotify（または YouTube Music）のプレイリストへ追加するためのスクリプトと、Claude Code のスラッシュコマンド一式です。macOS での利用を前提にしています。
+音楽雑誌の新譜レビューから「アーティスト名・アルバム名」の一覧（CSV）を作り、そのアルバムのトラック（Spotify は1アルバムにつき先頭50曲まで）を Spotify（または YouTube Music）のプレイリストへ追加するためのスクリプトと、Claude Code のスラッシュコマンド一式です。macOS での利用を前提にしています。
 
 ## 全体の流れ
 
@@ -19,16 +19,16 @@
 | `/add-playlist-from-csv` | `[プレイリスト名]` | `output/playlist.csv` のアルバムをプレイリストへ追加する |
 | `/add-playlist-from-input` | `[プレイリスト名]` | 上の2つを続けて行う（画像 → CSV → プレイリスト） |
 
-- プレイリスト名を省略したときの既定は `From Guitar Magazine` です。
+- プレイリスト名を省略したときの既定は、Spotify では `From Guitar Magazine` です。YouTube Music（`--youtube`）の既定は、実装の綴りどおり現状 `From Guiter Magazine` です。
 - `/magazine-to-csv` は、誌面上端の雑誌名を `config/magazine_playlists.json` で引いてプレイリスト名を決めます（例: 「ギター・マガジン」→ `Guitar Magazine`）。対応表に無い雑誌は推測せず確認を求めます。
 
 ## スクリプト（`scripts/`）
 
 | ファイル | 役割 |
 |---|---|
-| `run.py` | 入口。`extract.py` → プレイリスト追加の順に実行する。`--extract-only`（CSV まで）／`--playlist-only`（CSV から追加だけ）／`--youtube`（追加先を YouTube Music に）／最後の位置引数がプレイリスト名。終了時に `input/` の画像を削除する |
+| `run.py` | 入口。`extract.py` → プレイリスト追加の順に実行する。`--extract-only`（CSV まで）／`--playlist-only`（CSV から追加だけ）／`--youtube`（追加先を YouTube Music に）／最初の位置引数（`--` で始まらないもの）がプレイリスト名。終了時に `input/` の画像を削除する |
 | `extract.py` | `input/` の画像（.jpg / .jpeg / .png / .gif / .webp）を Claude API（`claude-haiku-4-5`）で読み、`output/playlist.csv` を上書きする |
-| `create_spotify_playlist.py` | CSV の各行を Spotify でアルバム検索し（先頭の1件を採用）、全トラックをプレイリストへ追加する。同名のプレイリストが無ければ公開プレイリストとして新規作成する |
+| `create_spotify_playlist.py` | CSV の各行を Spotify でアルバム検索し（先頭の1件を採用）、アルバムのトラック（`album_tracks` をページ送りしないため先頭50曲まで）をプレイリストへ追加する。同名のプレイリストが無ければ公開プレイリストとして新規作成する |
 | `create_playlist.py` | YouTube Music 版。**既存のプレイリストにだけ**追加する（新規作成はしない） |
 | `auth.mjs` | Spotify の OAuth 認証。ブラウザでログインすると `~/.spotify-mcp/tokens.json` にトークンを保存する（`http://127.0.0.1:3000/callback` で待ち受け、5分でタイムアウト） |
 | `capture_kindle.sh` | Kindle アプリの前面ウィンドウを `input/kindle_<連番>.png` に撮影する。`--next` で次の見開きへめくってから撮影する。終わると元の前面アプリに戻す |
@@ -47,6 +47,8 @@ pip install ytmusicapi              # YouTube Music へ追加する場合
 ```
 
 ### Spotify
+
+Node.js 18 以上が要ります（`auth.mjs` が組み込みの `fetch` を使うため）。
 
 1. Spotify Developer Dashboard でアプリを作り、Redirect URI に `http://127.0.0.1:3000/callback` を登録します。
 2. `.env.example` をもとに、このディレクトリに `.env` を置きます（`SPOTIFY_CLIENT_ID` / `SPOTIFY_CLIENT_SECRET` / `SPOTIFY_REDIRECT_URI`）。`.env` は `.gitignore` 済みです。
@@ -73,4 +75,5 @@ Kindle アプリで雑誌を開き、開始ページを含む見開きを表示�
 | `config/magazine_playlists.json` | 雑誌名 → プレイリスト名の対応表 | 追跡 |
 | `docs/` | 運用手順 | 追跡 |
 | `plan/` `result/` | 過去の計画と結果の記録 | 追跡 |
+| `.planning/` | Claude Code のセッション引き継ぎメモ | 無視（root の .gitignore） |
 | `.env` `browser.json` `headers.txt` `.mcp.json` | 資格情報・端末固有の設定 | 無視 |
