@@ -1,0 +1,596 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		054AB9C1C78C75B6C099C284 /* PlaybackEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C02C7EA668A5F5D380FBC88 /* PlaybackEngine.swift */; };
+		42E08ED6618D9A5574CB0C44 /* SwiftyDropbox in Frameworks */ = {isa = PBXBuildFile; productRef = 219C1D9B004EDC092EF2E9DE /* SwiftyDropbox */; };
+		5A769769D3656BD54F47AF61 /* SystemVolumeSlider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 201F624C1DAFF061FBE7795B /* SystemVolumeSlider.swift */; };
+		5A80318406C7181C59D7AC0B /* PlayerControllerSectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 305178A5CC0D01C89824C997 /* PlayerControllerSectionView.swift */; };
+		5E4BE7BD4948554D1716B041 /* AudioCacheManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7539D79B415ED328A9C49187 /* AudioCacheManagerTests.swift */; };
+		606BCDD3A01D6CDD8A4AA409 /* FolderPickerSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E36EDA7EC0070C7046D896E /* FolderPickerSheetView.swift */; };
+		62AD3F6EA7DF90D1DB761B19 /* PlayerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4073A780C365219C180FAB7 /* PlayerViewModel.swift */; };
+		66E7445AAA3B5F82BF8FC2DD /* MainPlayerScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CD7968B08C80285992B0C7A /* MainPlayerScreen.swift */; };
+		9FA01AE82F41990A9224BCAF /* PlaybackStateStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D39D88DFACEA7DB079FE5ED4 /* PlaybackStateStore.swift */; };
+		A61088F9F9F8F5697628AB2B /* FileListSectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52B066C9CB26EC20B6CCB2CA /* FileListSectionView.swift */; };
+		A6DF89C8F950F0C62108829C /* MyCloudBeatsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 980C9947DB04C0B73B9D2BFE /* MyCloudBeatsApp.swift */; };
+		B752CCA082B84392F951F381 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 716A7838BAE442B618045E7A /* Assets.xcassets */; };
+		B9CFFCF191532E71FE1D2B8A /* PlaybackEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C621226AE20F0E2B2A1CB2B0 /* PlaybackEngineTests.swift */; };
+		C3713AACD26D0AAB4E4C8E89 /* DropboxAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4692657B10B59D127FB2AE03 /* DropboxAPIClient.swift */; };
+		C3A37818E0DF3A1DFF15B539 /* PlayerViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92BA0481F307178427CB329A /* PlayerViewModelTests.swift */; };
+		CE0C16FF8CC74602889D7CFA /* AudioCacheManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D43AED2DC5B78C205ED521E /* AudioCacheManager.swift */; };
+		E2AC4931FF6433DFAC4CF1AF /* RadioFileItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B9C069280EDF95E2118C3E8 /* RadioFileItem.swift */; };
+		EAB60458791F5C6C1E9223AE /* MockServices.swift in Sources */ = {isa = PBXBuildFile; fileRef = F597EFD2D22318FCA8255E13 /* MockServices.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		50F71F55890D52A8D958DEDA /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E04ABEDCF2402AAD93407FE8 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D1858C95C87D75824B82348E;
+			remoteInfo = MyCloudBeats;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0B9C069280EDF95E2118C3E8 /* RadioFileItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadioFileItem.swift; sourceTree = "<group>"; };
+		1D43AED2DC5B78C205ED521E /* AudioCacheManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioCacheManager.swift; sourceTree = "<group>"; };
+		1E36EDA7EC0070C7046D896E /* FolderPickerSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderPickerSheetView.swift; sourceTree = "<group>"; };
+		201F624C1DAFF061FBE7795B /* SystemVolumeSlider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemVolumeSlider.swift; sourceTree = "<group>"; };
+		305178A5CC0D01C89824C997 /* PlayerControllerSectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerControllerSectionView.swift; sourceTree = "<group>"; };
+		4692657B10B59D127FB2AE03 /* DropboxAPIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DropboxAPIClient.swift; sourceTree = "<group>"; };
+		52B066C9CB26EC20B6CCB2CA /* FileListSectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileListSectionView.swift; sourceTree = "<group>"; };
+		716A7838BAE442B618045E7A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		7539D79B415ED328A9C49187 /* AudioCacheManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioCacheManagerTests.swift; sourceTree = "<group>"; };
+		92BA0481F307178427CB329A /* PlayerViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerViewModelTests.swift; sourceTree = "<group>"; };
+		980C9947DB04C0B73B9D2BFE /* MyCloudBeatsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyCloudBeatsApp.swift; sourceTree = "<group>"; };
+		9C02C7EA668A5F5D380FBC88 /* PlaybackEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaybackEngine.swift; sourceTree = "<group>"; };
+		9CD7968B08C80285992B0C7A /* MainPlayerScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainPlayerScreen.swift; sourceTree = "<group>"; };
+		9EEDB02EA7E1F093C4A11013 /* MyCloudBeats.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = MyCloudBeats.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B4073A780C365219C180FAB7 /* PlayerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerViewModel.swift; sourceTree = "<group>"; };
+		C621226AE20F0E2B2A1CB2B0 /* PlaybackEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaybackEngineTests.swift; sourceTree = "<group>"; };
+		D39D88DFACEA7DB079FE5ED4 /* PlaybackStateStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaybackStateStore.swift; sourceTree = "<group>"; };
+		EAD0A48496052146BEFFC423 /* MyCloudBeatsTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = MyCloudBeatsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F597EFD2D22318FCA8255E13 /* MockServices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockServices.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		E26398F50BBD517E5035B3C6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				42E08ED6618D9A5574CB0C44 /* SwiftyDropbox in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		03B81A39B637F2F99F95497A /* Playback */ = {
+			isa = PBXGroup;
+			children = (
+				9C02C7EA668A5F5D380FBC88 /* PlaybackEngine.swift */,
+			);
+			path = Playback;
+			sourceTree = "<group>";
+		};
+		0B54973DB33E0395E47B2F9A /* App */ = {
+			isa = PBXGroup;
+			children = (
+				980C9947DB04C0B73B9D2BFE /* MyCloudBeatsApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		1200CB9E1B76A208F6391AB2 /* Cache */ = {
+			isa = PBXGroup;
+			children = (
+				1D43AED2DC5B78C205ED521E /* AudioCacheManager.swift */,
+			);
+			path = Cache;
+			sourceTree = "<group>";
+		};
+		1414EE1C79A59479B3C34881 /* Dropbox */ = {
+			isa = PBXGroup;
+			children = (
+				4692657B10B59D127FB2AE03 /* DropboxAPIClient.swift */,
+			);
+			path = Dropbox;
+			sourceTree = "<group>";
+		};
+		15C07DE3A3E60BC0DE6DF08F /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				716A7838BAE442B618045E7A /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		1E60EA773D327D910DB5DC53 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				B4073A780C365219C180FAB7 /* PlayerViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		26CA6F1FEF203CFB28ECE990 /* Persistence */ = {
+			isa = PBXGroup;
+			children = (
+				D39D88DFACEA7DB079FE5ED4 /* PlaybackStateStore.swift */,
+			);
+			path = Persistence;
+			sourceTree = "<group>";
+		};
+		47FEF93CEEAD3EB561AC31D2 /* MyCloudBeats */ = {
+			isa = PBXGroup;
+			children = (
+				0B54973DB33E0395E47B2F9A /* App */,
+				AFD1620A1156BA16025F6DFD /* Models */,
+				26CA6F1FEF203CFB28ECE990 /* Persistence */,
+				15C07DE3A3E60BC0DE6DF08F /* Resources */,
+				65B71A8E587D90B527A4DD10 /* Services */,
+				1E60EA773D327D910DB5DC53 /* ViewModels */,
+				6C2DEF33EA447F3AB98155AD /* Views */,
+			);
+			path = MyCloudBeats;
+			sourceTree = "<group>";
+		};
+		65B71A8E587D90B527A4DD10 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				1200CB9E1B76A208F6391AB2 /* Cache */,
+				1414EE1C79A59479B3C34881 /* Dropbox */,
+				03B81A39B637F2F99F95497A /* Playback */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		6C2DEF33EA447F3AB98155AD /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				52B066C9CB26EC20B6CCB2CA /* FileListSectionView.swift */,
+				1E36EDA7EC0070C7046D896E /* FolderPickerSheetView.swift */,
+				9CD7968B08C80285992B0C7A /* MainPlayerScreen.swift */,
+				305178A5CC0D01C89824C997 /* PlayerControllerSectionView.swift */,
+				201F624C1DAFF061FBE7795B /* SystemVolumeSlider.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		7D25A556ACB72E251BD07C7F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				9EEDB02EA7E1F093C4A11013 /* MyCloudBeats.app */,
+				EAD0A48496052146BEFFC423 /* MyCloudBeatsTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		8AB48EBE8E09E96852674B2B = {
+			isa = PBXGroup;
+			children = (
+				47FEF93CEEAD3EB561AC31D2 /* MyCloudBeats */,
+				C2469A2B981B4C544C3BF530 /* MyCloudBeatsTests */,
+				7D25A556ACB72E251BD07C7F /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AFD1620A1156BA16025F6DFD /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				0B9C069280EDF95E2118C3E8 /* RadioFileItem.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		C2469A2B981B4C544C3BF530 /* MyCloudBeatsTests */ = {
+			isa = PBXGroup;
+			children = (
+				7539D79B415ED328A9C49187 /* AudioCacheManagerTests.swift */,
+				C621226AE20F0E2B2A1CB2B0 /* PlaybackEngineTests.swift */,
+				92BA0481F307178427CB329A /* PlayerViewModelTests.swift */,
+				E115C2D0BB2B30590566D2E4 /* Mocks */,
+			);
+			path = MyCloudBeatsTests;
+			sourceTree = "<group>";
+		};
+		E115C2D0BB2B30590566D2E4 /* Mocks */ = {
+			isa = PBXGroup;
+			children = (
+				F597EFD2D22318FCA8255E13 /* MockServices.swift */,
+			);
+			path = Mocks;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		B9EBB0F94221F01A70974A95 /* MyCloudBeatsTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6F052ED1D79707E6C2C3FD67 /* Build configuration list for PBXNativeTarget "MyCloudBeatsTests" */;
+			buildPhases = (
+				50B8E03A18DB787215CB9C10 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DFDEAF2A69D6BBF7B3CEE9E9 /* PBXTargetDependency */,
+			);
+			name = MyCloudBeatsTests;
+			packageProductDependencies = (
+			);
+			productName = MyCloudBeatsTests;
+			productReference = EAD0A48496052146BEFFC423 /* MyCloudBeatsTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		D1858C95C87D75824B82348E /* MyCloudBeats */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BC952320A35C64A0E75834D4 /* Build configuration list for PBXNativeTarget "MyCloudBeats" */;
+			buildPhases = (
+				EFBF9191F2EB6B6C939B751B /* Sources */,
+				A0B626BD9B8F0987D298B759 /* Resources */,
+				E26398F50BBD517E5035B3C6 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MyCloudBeats;
+			packageProductDependencies = (
+				219C1D9B004EDC092EF2E9DE /* SwiftyDropbox */,
+			);
+			productName = MyCloudBeats;
+			productReference = 9EEDB02EA7E1F093C4A11013 /* MyCloudBeats.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E04ABEDCF2402AAD93407FE8 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					B9EBB0F94221F01A70974A95 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					D1858C95C87D75824B82348E = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 5407DC9A919951A509373A00 /* Build configuration list for PBXProject "MyCloudBeats" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 8AB48EBE8E09E96852674B2B;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				84FC915B38CB1A4FB453383E /* XCRemoteSwiftPackageReference "SwiftyDropbox" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 7D25A556ACB72E251BD07C7F /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D1858C95C87D75824B82348E /* MyCloudBeats */,
+				B9EBB0F94221F01A70974A95 /* MyCloudBeatsTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A0B626BD9B8F0987D298B759 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B752CCA082B84392F951F381 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		50B8E03A18DB787215CB9C10 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5E4BE7BD4948554D1716B041 /* AudioCacheManagerTests.swift in Sources */,
+				EAB60458791F5C6C1E9223AE /* MockServices.swift in Sources */,
+				B9CFFCF191532E71FE1D2B8A /* PlaybackEngineTests.swift in Sources */,
+				C3A37818E0DF3A1DFF15B539 /* PlayerViewModelTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EFBF9191F2EB6B6C939B751B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CE0C16FF8CC74602889D7CFA /* AudioCacheManager.swift in Sources */,
+				C3713AACD26D0AAB4E4C8E89 /* DropboxAPIClient.swift in Sources */,
+				A61088F9F9F8F5697628AB2B /* FileListSectionView.swift in Sources */,
+				606BCDD3A01D6CDD8A4AA409 /* FolderPickerSheetView.swift in Sources */,
+				66E7445AAA3B5F82BF8FC2DD /* MainPlayerScreen.swift in Sources */,
+				A6DF89C8F950F0C62108829C /* MyCloudBeatsApp.swift in Sources */,
+				054AB9C1C78C75B6C099C284 /* PlaybackEngine.swift in Sources */,
+				9FA01AE82F41990A9224BCAF /* PlaybackStateStore.swift in Sources */,
+				5A80318406C7181C59D7AC0B /* PlayerControllerSectionView.swift in Sources */,
+				62AD3F6EA7DF90D1DB761B19 /* PlayerViewModel.swift in Sources */,
+				E2AC4931FF6433DFAC4CF1AF /* RadioFileItem.swift in Sources */,
+				5A769769D3656BD54F47AF61 /* SystemVolumeSlider.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		DFDEAF2A69D6BBF7B3CEE9E9 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D1858C95C87D75824B82348E /* MyCloudBeats */;
+			targetProxy = 50F71F55890D52A8D958DEDA /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		4EFF61FA38F06C43F0278DD0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				DROPBOX_APP_KEY = 44nbj2j1nybl2vr;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 5.10;
+			};
+			name = Debug;
+		};
+		7A96168A861F09BB9D4D34C7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				DROPBOX_APP_KEY = 44nbj2j1nybl2vr;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 5.10;
+			};
+			name = Release;
+		};
+		95D28EEE480480D7173AF869 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = MyCloudBeats/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.tobara.MyCloudBeats;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		AC599EA71152E7733F2194F2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.tobara.MyCloudBeatsTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MyCloudBeats.app/MyCloudBeats";
+			};
+			name = Release;
+		};
+		B1662F8BE19EE17A23283DEE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.tobara.MyCloudBeatsTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MyCloudBeats.app/MyCloudBeats";
+			};
+			name = Debug;
+		};
+		BBA10C7BD3836197C8FCE53A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = MyCloudBeats/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.tobara.MyCloudBeats;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		5407DC9A919951A509373A00 /* Build configuration list for PBXProject "MyCloudBeats" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4EFF61FA38F06C43F0278DD0 /* Debug */,
+				7A96168A861F09BB9D4D34C7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6F052ED1D79707E6C2C3FD67 /* Build configuration list for PBXNativeTarget "MyCloudBeatsTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B1662F8BE19EE17A23283DEE /* Debug */,
+				AC599EA71152E7733F2194F2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		BC952320A35C64A0E75834D4 /* Build configuration list for PBXNativeTarget "MyCloudBeats" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BBA10C7BD3836197C8FCE53A /* Debug */,
+				95D28EEE480480D7173AF869 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		84FC915B38CB1A4FB453383E /* XCRemoteSwiftPackageReference "SwiftyDropbox" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/dropbox/SwiftyDropbox.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 10.2.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		219C1D9B004EDC092EF2E9DE /* SwiftyDropbox */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 84FC915B38CB1A4FB453383E /* XCRemoteSwiftPackageReference "SwiftyDropbox" */;
+			productName = SwiftyDropbox;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = E04ABEDCF2402AAD93407FE8 /* Project object */;
+}
