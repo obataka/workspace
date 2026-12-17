@@ -5,6 +5,7 @@ import path from "path";
 import os from "os";
 import crypto from "crypto";
 import http from "http";
+import { spawn } from "child_process";
 import { fileURLToPath } from "url";
 
 const TOKEN_FILE = path.join(os.homedir(), ".spotify-mcp", "tokens.json");
@@ -33,11 +34,9 @@ const SCOPES = [
  * @param {(code: string) => Promise<void>} opts.onCode 認可コードを受け取る処理。投げた例外は失敗として返す
  * @param {number} [opts.timeoutMs] コールバックを待つ上限
  * @param {(port: number) => void} [opts.onListening] 待ち受けを始めたときに実際のポートで呼ばれる
- * @param {typeof setTimeout} [opts.setTimer] テストでタイマーを差し替えるための口
- * @param {typeof clearTimeout} [opts.clearTimer] 同上
  * @returns {Promise<void>} onCode が成功したら解決し、それ以外は reject する
  */
-export function waitForCallback({ state, port, path: cbPath = "/callback", host = "127.0.0.1", onCode, timeoutMs = TIMEOUT_MS, onListening, setTimer = setTimeout, clearTimer = clearTimeout }) {
+export function waitForCallback({ state, port, path: cbPath = "/callback", host = "127.0.0.1", onCode, timeoutMs = TIMEOUT_MS, onListening }) {
   return new Promise((resolve, reject) => {
     let timer;
     const server = http.createServer(async (req, res) => {
@@ -64,14 +63,14 @@ export function waitForCallback({ state, port, path: cbPath = "/callback", host 
 
     /** タイマーを解除してサーバーを閉じ、結果を一度だけ返す。 */
     function finish(error) {
-      clearTimer(timer);
+      clearTimeout(timer);
       server.close();
       if (error) reject(error); else resolve();
     }
 
     server.on("error", (e) => finish(e));
     server.listen(port, host, () => onListening?.(server.address().port));
-    timer = setTimer(() => finish(new Error("タイムアウト")), timeoutMs);
+    timer = setTimeout(() => finish(new Error("タイムアウト")), timeoutMs);
   });
 }
 
@@ -154,7 +153,7 @@ async function main() {
     onListening: (port) => {
       console.log(`コールバック待機中 (http://127.0.0.1:${port})...`);
       // macOS: ブラウザを自動で開く
-      import("child_process").then(({ spawn }) => spawn("open", [authUrl], { shell: false }));
+      spawn("open", [authUrl], { shell: false });
     },
   });
 }

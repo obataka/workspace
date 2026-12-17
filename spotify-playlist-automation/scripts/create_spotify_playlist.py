@@ -14,6 +14,7 @@ from pathlib import Path
 
 import requests
 import spotipy
+from playlist_defaults import DEFAULT_PLAYLIST_NAME  # shared with create_playlist.py
 
 SCRIPT_DIR = Path(__file__).parent
 PROJECT_DIR = SCRIPT_DIR.parent
@@ -21,7 +22,6 @@ OUTPUT_CSV = PROJECT_DIR / "output" / "playlist.csv"
 TOKENS_FILE = Path.home() / ".spotify-mcp" / "tokens.json"
 
 SPOTIFY_TOKEN_URL = "https://accounts.spotify.com/api/token"
-DEFAULT_PLAYLIST_NAME = "From Guitar Magazine"
 
 
 def load_client_credentials(environ=os.environ) -> tuple[str, str]:

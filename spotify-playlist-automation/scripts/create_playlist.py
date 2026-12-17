@@ -8,14 +8,13 @@ import csv
 import sys
 from pathlib import Path
 
+from playlist_defaults import DEFAULT_PLAYLIST_NAME  # shared with create_spotify_playlist.py
 from ytmusicapi import YTMusic
 
 SCRIPT_DIR = Path(__file__).parent
 PROJECT_DIR = SCRIPT_DIR.parent
 OUTPUT_CSV = PROJECT_DIR / "output" / "playlist.csv"
 BROWSER_JSON = PROJECT_DIR / "browser.json"
-# Same default as create_spotify_playlist.py, so omitting the name targets the same playlist on either service.
-DEFAULT_PLAYLIST_NAME = "From Guitar Magazine"
 
 
 def load_pairs(csv_path: Path) -> list[tuple[str, str]]:

@@ -1,5 +1,5 @@
 // scripts/auth.mjs の waitForCallback を固定するテスト。
-import { test } from "node:test";
+import { test, mock } from "node:test";
 import assert from "node:assert/strict";
 import http from "node:http";
 import net from "node:net";
@@ -7,12 +7,11 @@ import { readCredentials, waitForCallback, listenTarget } from "../auth.mjs";
 
 /** waitForCallback を始め、結果の Promise（done）と、待ち受けたポートの path へ GET してステータスコードを返す request を返す。 */
 function start(opts) {
-  let request;
   const listening = new Promise((r) => { opts.onListening = r; });
   const done = waitForCallback({ port: 0, ...opts });
   // The tests assert on done after the request returns; mark it handled now so an early rejection is not reported as unhandled.
   done.catch(() => {});
-  request = (p) => listening.then((port) => new Promise((resolve, reject) => {
+  const request = (p) => listening.then((port) => new Promise((resolve, reject) => {
     http.get({ host: "127.0.0.1", port, path: p, agent: false }, (res) => { res.resume(); resolve(res.statusCode); }).on("error", reject);
   }));
   return { done, request };
@@ -20,40 +19,42 @@ function start(opts) {
 
 // INV-SP-01..03 use a timer that never fires, so a missing finish() would hang; the 2s test timeout turns that into a failure.
 
-/** 呼ばれた clearTimer の引数を記録する偽のタイマー。setTimer は発火しない印を返す。 */
-function fakeTimers() {
-  const cleared = [];
-  return { cleared, setTimer: () => "TIMER", clearTimer: (t) => cleared.push(t) };
+/** グローバルの clearTimeout 呼び出しを記録する（元の clearTimeout も呼ぶので、実タイマーは実際に解除される）。 */
+function spyClearTimeout() {
+  return mock.method(globalThis, "clearTimeout");
 }
 
 test("INV-SP-01: 正しい state のコールバックで認可コードを渡して解決し、タイマーを解除する", { timeout: 2000 }, async () => {
   // 解除し忘れると、認証が済んでもプロセスがタイムアウト（5分）まで残る。
-  const timers = fakeTimers();
+  const clear = spyClearTimeout();
   const codes = [];
-  const { done, request } = start({ state: "s1", onCode: async (c) => { codes.push(c); }, ...timers });
+  const { done, request } = start({ state: "s1", onCode: async (c) => { codes.push(c); } });
   assert.equal(await request("/callback?code=abc&state=s1"), 200);
   await done;
   assert.deepEqual(codes, ["abc"]);
-  assert.deepEqual(timers.cleared, ["TIMER"]);
+  assert.equal(clear.mock.callCount(), 1);
+  clear.mock.restore();
 });
 
 test("INV-SP-02: state が合わないコールバックはタイムアウトを待たずに失敗し、タイマーを解除する", { timeout: 2000 }, async () => {
   // 以前は 400 を返すだけで Promise が決着せず、5分後にタイムアウトとして失敗していた。
-  const timers = fakeTimers();
+  const clear = spyClearTimeout();
   let called = false;
-  const { done, request } = start({ state: "s1", onCode: async () => { called = true; }, ...timers });
+  const { done, request } = start({ state: "s1", onCode: async () => { called = true; } });
   assert.equal(await request("/callback?code=abc&state=other"), 400);
   await assert.rejects(done, /State mismatch/);
   assert.equal(called, false);
-  assert.deepEqual(timers.cleared, ["TIMER"]);
+  assert.equal(clear.mock.callCount(), 1);
+  clear.mock.restore();
 });
 
 test("INV-SP-03: トークン交換の失敗は 500 を返して失敗し、タイマーを解除する", { timeout: 2000 }, async () => {
-  const timers = fakeTimers();
-  const { done, request } = start({ state: "s1", onCode: async () => { throw new Error("bad grant"); }, ...timers });
+  const clear = spyClearTimeout();
+  const { done, request } = start({ state: "s1", onCode: async () => { throw new Error("bad grant"); } });
   assert.equal(await request("/callback?code=abc&state=s1"), 500);
   await assert.rejects(done, /bad grant/);
-  assert.deepEqual(timers.cleared, ["TIMER"]);
+  assert.equal(clear.mock.callCount(), 1);
+  clear.mock.restore();
 });
 
 test("INV-SP-04: コールバックが来なければタイムアウトで失敗する", async () => {
