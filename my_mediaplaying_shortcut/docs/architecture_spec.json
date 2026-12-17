@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Audio Playing Detector Architecture",
+    "output": "architecture.html",
+    "quality_profile": "showcase",
+    "views": [
+      {
+        "id": "query-path",
+        "label": "Audio detection flow",
+        "focus": ["shortcuts_app", "app_intent", "audio_session", "third_party_app"],
+        "note": "Shortcuts queries isOtherAudioPlaying from AVFoundation via AppIntent."
+      },
+      {
+        "id": "signing-path",
+        "label": "Autonomous re-signing flow",
+        "focus": ["sidestore_app", "local_vpn", "apple_developer", "app_intent"],
+        "note": "SideStore connects via LocalDevVPN to renew 7-day provisioning profiles."
+      }
+    ]
+  },
+  "components": [
+    { "id": "shortcuts_app", "type": "frontend", "label": "Shortcuts App", "sublabel": "Workflow & If Condition", "pos": [50, 150], "size": [150, 56] },
+    { "id": "app_intent", "type": "backend", "label": "AudioDetector", "sublabel": "CheckAudioPlayingIntent", "pos": [310, 150], "size": [170, 56], "tag": "AppIntent" },
+    { "id": "audio_session", "type": "backend", "label": "AVAudioSession", "sublabel": "isOtherAudioPlaying", "pos": [580, 150], "size": [160, 56] },
+    { "id": "third_party_app", "type": "external", "label": "CloudBeats", "sublabel": "Music Playback App", "pos": [580, 40], "size": [160, 56] },
+    { "id": "sidestore_app", "type": "security", "label": "SideStore", "sublabel": "Sideload Manager", "pos": [50, 290], "size": [150, 56], "tag": "Auto-Refresh" },
+    { "id": "local_vpn", "type": "security", "label": "LocalDevVPN", "sublabel": "Loopback Tunnel", "pos": [310, 290], "size": [170, 56], "tag": "Virtual Mac" },
+    { "id": "apple_developer", "type": "cloud", "label": "Apple Developer", "sublabel": "Cert & Provisioning", "pos": [580, 290], "size": [160, 56] }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "iOS Device Environment (iPhone)", "wraps": ["shortcuts_app", "app_intent", "audio_session", "third_party_app", "sidestore_app", "local_vpn"] },
+    { "kind": "security-group", "label": "AudioPlayingDetector Target", "wraps": ["app_intent"] }
+  ],
+  "connections": [
+    { "id": "shortcuts-to-intent", "from": "shortcuts_app", "to": "app_intent", "label": "perform() -> Bool", "variant": "emphasis" },
+    { "id": "intent-to-session", "from": "app_intent", "to": "audio_session", "label": "query state" },
+    { "id": "playback-to-session", "from": "third_party_app", "to": "audio_session", "label": "audio stream", "variant": "dashed", "fromSide": "bottom", "toSide": "top", "labelDy": 18 },
+    { "id": "shortcuts-control-music", "from": "shortcuts_app", "to": "third_party_app", "label": "pause / resume", "variant": "dashed", "fromSide": "top", "toSide": "left" },
+    { "id": "sidestore-to-vpn", "from": "sidestore_app", "to": "local_vpn", "label": "localhost wireguard", "variant": "security" },
+    { "id": "vpn-to-apple", "from": "local_vpn", "to": "apple_developer", "label": "7-day re-sign API", "variant": "security" },
+    { "id": "sidestore-to-app", "from": "sidestore_app", "to": "app_intent", "label": "refresh .ipa", "variant": "dashed", "fromSide": "top", "toSide": "bottom" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Audio Detection", "items": ["Shortcuts queries isOtherAudioPlaying via AppIntent", "Returns Bool directly into Shortcuts 'If' condition"] },
+    { "dot": "emerald", "title": "Target Architecture", "items": ["Minimal Swift AppIntent target (openAppWhenRun: false)", "Zero background battery consumption when idle"] },
+    { "dot": "rose", "title": "7-Day Bypass", "items": ["LocalDevVPN loops back to act as local Mac host", "Nightly Shortcuts automation refreshes 7-day certificate"] }
+  ]
+}

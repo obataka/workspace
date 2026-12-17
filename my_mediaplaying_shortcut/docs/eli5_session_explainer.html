@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>5歳でもわかる！今日やったことの全まとめ</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card-bg: #161b22;
+      --border: #30363d;
+      --cyan: #00d2ff;
+      --purple: #8a2be2;
+      --green: #2ea043;
+      --red: #f85149;
+      --text: #f0f6fc;
+      --subtext: #8b949e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 30px 20px;
+      line-height: 1.6;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 2.2rem;
+      text-align: center;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle {
+      text-align: center;
+      color: var(--subtext);
+      font-size: 1.1rem;
+      margin-bottom: 40px;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 28px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--cyan), var(--purple));
+    }
+    .step-badge {
+      display: inline-block;
+      background: rgba(0, 210, 255, 0.15);
+      color: var(--cyan);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+    h2 {
+      font-size: 1.4rem;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .catchphrase {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #58a6ff;
+      margin-bottom: 14px;
+    }
+    .diagram-box {
+      background: #090d13;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin: 16px 0;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      text-align: center;
+    }
+    .node {
+      background: #21262d;
+      border-radius: 12px;
+      padding: 12px 18px;
+      border: 1px solid #30363d;
+      min-width: 140px;
+    }
+    .node-icon { font-size: 2rem; display: block; margin-bottom: 4px; }
+    .node-title { font-weight: bold; font-size: 0.95rem; }
+    .node-desc { font-size: 0.8rem; color: var(--subtext); }
+    .arrow { font-size: 1.5rem; color: var(--cyan); font-weight: bold; }
+    ul { list-style: none; padding-left: 0; }
+    li {
+      position: relative;
+      padding-left: 28px;
+      margin-bottom: 10px;
+      color: #c9d1d9;
+    }
+    li::before {
+      content: '👉';
+      position: absolute;
+      left: 0;
+    }
+    .success-box {
+      background: rgba(46, 160, 67, 0.1);
+      border: 1px solid var(--green);
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+      margin-top: 30px;
+    }
+    .success-box h3 {
+      color: #3fb950;
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>👶 5歳でもわかる！今日やったこと</h1>
+  <p class="subtitle">専門用語なしで、何が起きてどう解決したのかを一瞬で理解するシート</p>
+
+  <!-- STEP 1 -->
+  <div class="card">
+    <span class="step-badge">ステップ 1</span>
+    <h2>👂 iPhoneに「音を聞き分ける耳」をプレゼント</h2>
+    <div class="catchphrase">「ショートカットくん、誰が音を出してるか全然わからない問題」を解決！</div>
+    
+    <div class="diagram-box">
+      <div class="node">
+        <span class="node-icon">🎵</span>
+        <div class="node-title">CloudBeats</div>
+        <div class="node-desc">音楽を流してる！</div>
+      </div>
+      <div class="arrow">➡️</div>
+      <div class="node" style="border-color: var(--cyan);">
+        <span class="node-icon">👂</span>
+        <div class="node-title">作ったアプリ</div>
+        <div class="node-desc">「音が鳴ってる！」と検知</div>
+      </div>
+      <div class="arrow">➡️</div>
+      <div class="node">
+        <span class="node-icon">⚡️</span>
+        <div class="node-title">ショートカット</div>
+        <div class="node-desc">じゃあ音楽を止めよう！</div>
+      </div>
+    </div>
+    
+    <ul>
+      <li>標準のショートカット機能は、他社アプリ（CloudBeatsなど）が音を出しているか知る方法がありませんでした。</li>
+      <li>そこで、<strong>「いま誰か音鳴らしてる？ → YES / NO」</strong> だけを答えてくれる、超シンプルな通訳アプリを作りました。</li>
+    </ul>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="card">
+    <span class="step-badge">ステップ 2</span>
+    <h2>⏰ 7日の壁（Appleのいじわるルール）</h2>
+    <div class="catchphrase">「タダで作ったアプリは、1週間でゴミ箱行き」という掟</div>
+
+    <div class="diagram-box">
+      <div class="node">
+        <span class="node-icon">📅</span>
+        <div class="node-title">1日目</div>
+        <div class="node-desc">元気に動く！</div>
+      </div>
+      <div class="arrow">➡️</div>
+      <div class="node" style="border-color: var(--red);">
+        <span class="node-icon">💣</span>
+        <div class="node-title">7日目</div>
+        <div class="node-desc">「期限切れ」で突然使えなくなる！</div>
+      </div>
+    </div>
+
+    <ul>
+      <li>無料のAppleアカウントで作った自作アプリは、<strong>7日間限定の入場チケット</strong>しか貰えません。</li>
+      <li>ふつうは毎週パソコンにケーブルを繋いで、チケットを再発行しなければなりませんでした。</li>
+    </ul>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="card">
+    <span class="step-badge">ステップ 3</span>
+    <h2>🪄 SideStoreの魔法（スマホひとりで解決！）</h2>
+    <div class="catchphrase">「iPhoneの中に “小さなニセMac” を作って、自分でチケットにスタンプを押す！」</div>
+
+    <div class="diagram-box">
+      <div class="node">
+        <span class="node-icon">📱</span>
+        <div class="node-title">SideStore</div>
+        <div class="node-desc">チケット更新係</div>
+      </div>
+      <div class="arrow">🔄</div>
+      <div class="node" style="border-color: #58a6ff;">
+        <span class="node-icon">🛡</span>
+        <div class="node-title">LocalDevVPN</div>
+        <div class="node-desc">ニセMac役の抜け道</div>
+      </div>
+      <div class="arrow">☁️</div>
+      <div class="node">
+        <span class="node-icon">🍎</span>
+        <div class="node-title">Apple</div>
+        <div class="node-desc">毎週自動で新しいチケットをくれる！</div>
+      </div>
+    </div>
+
+    <ul>
+      <li>パソコンなしで延命するために、<strong>SideStore</strong> と <strong>LocalDevVPN</strong> をセットアップしました。</li>
+      <li>iPhoneが自分自身と通信することで、<strong>パソコンに繋がなくてもiPhone単体で毎週自動更新</strong>できるようになりました！</li>
+    </ul>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="card">
+    <span class="step-badge">ステップ 4</span>
+    <h2>💥 途中のトラブルと救出劇</h2>
+    <div class="catchphrase">Apple「日本語の名前は読めません！」事件</div>
+
+    <div class="diagram-box">
+      <div class="node" style="border-color: var(--red);">
+        <span class="node-icon">🙅‍♂️</span>
+        <div class="node-title">「オーディオ判定」</div>
+        <div class="node-desc">Appleサーバー『全角文字は拒否！』</div>
+      </div>
+      <div class="arrow">➡️ 変身 ➡️</div>
+      <div class="node" style="border-color: var(--green);">
+        <span class="node-icon">🙆‍♂️</span>
+        <div class="node-title">「AudioDetector」</div>
+        <div class="node-desc">Appleサーバー『英語だからOK！』</div>
+      </div>
+    </div>
+
+    <ul>
+      <li>SideStoreから入れようとした時、アプリの名前が日本語だったためAppleの機械が怒ってエラーになりました。</li>
+      <li>名前を半角英字（<code>AudioDetector</code>）に直してあげたら、スッと一発で通りました！</li>
+    </ul>
+  </div>
+
+  <!-- STEP 5 -->
+  <div class="card">
+    <span class="step-badge">ステップ 5</span>
+    <h2>✨ ピカピカの専用アイコンを着せた！</h2>
+    <div class="catchphrase">ただの道具から、お気に入りの専用アプリへ</div>
+
+    <div class="diagram-box">
+      <div class="node">
+        <span class="node-icon">⬜️</span>
+        <div class="node-title">最初</div>
+        <div class="node-desc">真っ白な味気ないアイコン</div>
+      </div>
+      <div class="arrow">✨</div>
+      <div class="node" style="border-color: var(--cyan); background: #0c1524;">
+        <span class="node-icon">🔊⚡️</span>
+        <div class="node-title">完成！</div>
+        <div class="node-desc">ネオンブルーの音波＆スピーカー</div>
+      </div>
+    </div>
+
+    <ul>
+      <li>「スピーカー」＋「音波パルス」＋「判定チェック」をあしらった、専用のアプリアイコンを生成して組み込みました。</li>
+    </ul>
+  </div>
+
+  <!-- CONCLUSION -->
+  <div class="success-box">
+    <h3>🎉 今日の大勝利まとめ</h3>
+    <p><strong>CloudBeatsの音が鳴っているかショートカットで完璧に検知できて、<br>しかもSideStoreのおかげでパソコンなしで永久に動き続ける最強環境が完成しました！</strong></p>
+  </div>
+
+</body>
+</html>
