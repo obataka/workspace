@@ -175,3 +175,8 @@ cython_debug/
 
 # Build artifacts (e.g. browser extension zips rebuilt from source)
 *.zip
+
+# Local-only files (do not rely on each machine's global gitignore)
+.DS_Store
+**/.claude/settings.local.json
+.claude/worktrees/
