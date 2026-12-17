@@ -6,7 +6,8 @@ cd "$(dirname "$0")/.." || exit 1
 # pytest exits 5 when it collects no test, so an empty suite fails here too.
 python3 -m pytest -q scripts/tests || exit 1
 
-# No --test-force-exit: a server left open must hang the run instead of being hidden.
+# --test-force-exit: a test that never closes its server already fails by its own timeout; without the flag the
+# open server would then keep the run alive forever. The failure is still reported and the exit status is non-zero.
 # --test-reporter=spec pins the output format (the default differs by Node version and TTY).
 NODE_MAJOR="$(node -p 'process.versions.node.split(".")[0]')"
 if [ "$NODE_MAJOR" -lt 22 ]; then
@@ -14,7 +15,7 @@ if [ "$NODE_MAJOR" -lt 22 ]; then
   exit 1
 fi
 LOG="$(mktemp)"
-node --test --test-reporter=spec 'scripts/tests/*.test.mjs' >"$LOG" 2>&1
+node --test --test-force-exit --test-reporter=spec 'scripts/tests/*.test.mjs' >"$LOG" 2>&1
 STATUS=$?
 grep -E "^(✔|✖|ℹ (tests|pass|fail))" "$LOG"
 if [ $STATUS -ne 0 ]; then

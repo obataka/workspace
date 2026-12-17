@@ -34,9 +34,11 @@ const SCOPES = [
  * @param {(code: string) => Promise<void>} opts.onCode 認可コードを受け取る処理。投げた例外は失敗として返す
  * @param {number} [opts.timeoutMs] コールバックを待つ上限
  * @param {(port: number) => void} [opts.onListening] 待ち受けを始めたときに実際のポートで呼ばれる
+ * @param {typeof setTimeout} [opts.setTimer] テストでタイマーを差し替えるための口（解除した相手が自分のタイマーかを確かめるため）
+ * @param {typeof clearTimeout} [opts.clearTimer] 同上
  * @returns {Promise<void>} onCode が成功したら解決し、それ以外は reject する
  */
-export function waitForCallback({ state, port, path: cbPath = "/callback", host = "127.0.0.1", onCode, timeoutMs = TIMEOUT_MS, onListening }) {
+export function waitForCallback({ state, port, path: cbPath = "/callback", host = "127.0.0.1", onCode, timeoutMs = TIMEOUT_MS, onListening, setTimer = setTimeout, clearTimer = clearTimeout }) {
   return new Promise((resolve, reject) => {
     let timer;
     const server = http.createServer(async (req, res) => {
@@ -63,14 +65,14 @@ export function waitForCallback({ state, port, path: cbPath = "/callback", host 
 
     /** タイマーを解除してサーバーを閉じ、結果を一度だけ返す。 */
     function finish(error) {
-      clearTimeout(timer);
+      clearTimer(timer);
       server.close();
       if (error) reject(error); else resolve();
     }
 
     server.on("error", (e) => finish(e));
     server.listen(port, host, () => onListening?.(server.address().port));
-    timer = setTimeout(() => finish(new Error("タイムアウト")), timeoutMs);
+    timer = setTimer(() => finish(new Error("タイムアウト")), timeoutMs);
   });
 }
 

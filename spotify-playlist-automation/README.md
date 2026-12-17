@@ -29,6 +29,7 @@
 | `run.py` | 入口。`extract.py` → プレイリスト追加の順に実行する。`--extract-only`（CSV まで）／`--playlist-only`（CSV から追加だけ）／`--youtube`（追加先を YouTube Music に）／最初の位置引数（`--` で始まらないもの）がプレイリスト名。終了時に `input/` の画像を削除する |
 | `extract.py` | `input/` の画像（.jpg / .jpeg / .png / .gif / .webp）を Claude API（`claude-haiku-4-5`）で読み、`output/playlist.csv` を上書きする |
 | `create_spotify_playlist.py` | CSV の各行を Spotify でアルバム検索し（先頭の1件を採用）、アルバムのトラック（`album_tracks` をページ送りしないため先頭50曲まで）をプレイリストへ追加する。同名のプレイリストが無ければ公開プレイリストとして新規作成する |
+| `playlist_defaults.py` | 既定のプレイリスト名（`From Guitar Magazine`）。両方の追加スクリプトが import する |
 | `create_playlist.py` | YouTube Music 版。**既存のプレイリストにだけ**追加する（新規作成はしない） |
 | `auth.mjs` | Spotify の OAuth 認証。ブラウザでログインすると `~/.spotify-mcp/tokens.json` にトークンを保存する（`http://127.0.0.1:3000/callback` で待ち受け、5分でタイムアウト） |
 | `capture_kindle.sh` | Kindle アプリの前面ウィンドウを `input/kindle_<連番>.png` に撮影する。`--next` で次の見開きへめくってから撮影する。終わると元の前面アプリに戻す |
