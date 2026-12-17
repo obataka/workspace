@@ -20,7 +20,7 @@ iOS 純正「ショートカット」アプリ向けに、CloudBeats や Spotify
 
 ## 1. システムアーキテクチャ
 
-詳細なインタラクティブ図は [`docs/architecture.html`](file:///Users/t-obara/workspace/my_mediaplaying_shortcut/docs/architecture.html) でブラウザ閲覧できます。
+詳細なインタラクティブ図は [`docs/architecture.html`](architecture.html) でブラウザ閲覧できます。
 
 ```text
 ┌───────────────────────────────── iOS Device Environment (iPhone) ──────────────────────────────────┐
