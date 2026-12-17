@@ -15,7 +15,7 @@ Dropbox 上の単一フォルダに保存された録音ラジオ番組（`YYYYM
 - **ハイブリッド再生（ストリーミング＋バックグラウンドキャッシュ）**:
   - 未キャッシュ時は一時ストリーミング URL で即座に再生を開始しつつ、裏で `Application Support/AudioCache`（iCloud バックアップ対象外）へダウンロードし、完了次第シームレスにローカル再生へ切り替え。
 - **レジューム機能**:
-  - ファイルごとの再生位置、最後に再生していたファイル、選択フォルダ、再生速度、ソート順を自動保存・復元。
+  - ファイルごとの再生位置、選択フォルダ、再生速度、ソート順を自動保存・復元。
 - **スリープ防止**: アプリが前面にある間は画面の自動ロックを無効化。
 - **AirPods（ステム押下）操作**:
   - 1回押し: 再生/一時停止
@@ -31,14 +31,16 @@ Dropbox 上の単一フォルダに保存された録音ラジオ番組（`YYYYM
 
 ### 1. IPA ファイルの生成
 
-Mac のターミナルで本ディレクトリに移動し、ビルドスクリプトを実行します。
+> 前提: [XcodeGen](https://github.com/yonaskolb/XcodeGen) が必要です（`brew install xcodegen`）。`build_ipa.sh` が最初に `xcodegen generate` を実行します。
+
+Mac のターミナルで `my_cloudbeats/` に移動し、ビルドスクリプトを実行します。
 
 ```bash
 chmod +x build_ipa.sh
 ./build_ipa.sh
 ```
 
-成功すると `build/MyCloudBeats.ipa` が生成されます。
+成功すると `build/MyCloudBeats.ipa` が生成されます。iCloud Drive の `Downloads` フォルダ（`~/Library/Mobile Documents/com~apple~CloudDocs/Downloads`）があれば、そこにも自動でコピーされます。
 
 ### 2. iPhone への転送とインストール
 

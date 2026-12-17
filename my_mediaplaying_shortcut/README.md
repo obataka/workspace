@@ -20,7 +20,7 @@ iOS 純正「ショートカット」アプリ向けに、CloudBeats や Spotify
 
 ## 1. システムアーキテクチャ
 
-詳細なインタラクティブ図は [`docs/architecture.html`](file:///Users/t-obara/workspace/my_mediaplaying_shortcut/docs/architecture.html) でブラウザ閲覧できます。
+詳細なインタラクティブ図は [`docs/architecture.html`](docs/architecture.html) でブラウザ閲覧できます。
 
 ```text
 ┌───────────────────────────────── iOS Device Environment (iPhone) ──────────────────────────────────┐
@@ -62,6 +62,7 @@ my_mediaplaying_shortcut/
 ├── docs/                                # 詳細ドキュメント・アーキテクチャ図
 │   ├── architecture.html                # インタラクティブ・アーキテクチャ図
 │   ├── architecture_spec.json           # アーキテクチャ図 仕様JSON
+│   ├── DEPLOYMENT_GUIDE.md              # 本 README と同内容の旧版（README を正とする）
 │   └── eli5_session_explainer.html      # 5歳でもわかるセッション解説シート
 └── README.md                            # 本完全マニュアル
 ```
@@ -147,7 +148,9 @@ SideStore が iPhone 内部で自身と通信するための専用ローカルVP
 SideStore の管理下に本アプリを入れることで、7日ごとの自動再署名が可能になります。
 
 ### ステップ 5-1: Mac 側で IPA ファイルを生成
-ターミナルで同梱のスクリプトを実行します。
+> 前提: [XcodeGen](https://github.com/yonaskolb/XcodeGen) が必要です（`brew install xcodegen`）。`build_ipa.sh` が最初に `xcodegen generate` を実行します。
+
+ターミナルで `my_mediaplaying_shortcut/` に移動し、同梱のスクリプトを実行します。
 ```bash
 ./build_ipa.sh
 ```
@@ -158,7 +161,7 @@ SideStore の管理下に本アプリを入れることで、7日ごとの自動
 #### ① Apple ID 名の英数字制約（`appIdName` エラー）
 - **現象**: SideStore でインストール時、「`Bundle identifier unavailable: An invalid value 'オーディオ判定' was provided for the parameter 'appIdName'`」とエラーになる。
 - **原因**: Apple Developer API は App ID の内部名に日本語（全角文字）を受け付けない仕様。
-- **対策**: `project.yml` 内の `CFBundleName` および `CFBundleDisplayName` は **半角英数字（`AudioDetector` 等）** に設定済みです。
+- **対策**: `project.yml` 内の `INFOPLIST_KEY_CFBundleName`（`AudioPlayingDetector`）と `INFOPLIST_KEY_CFBundleDisplayName`（`AudioDetector`）は、どちらも **半角英数字** に設定済みです。
 
 #### ② AirDrop 送信時の iOS 自動インストール横取りエラー
 - **現象**: Mac から `.ipa` を AirDrop すると、iOS が勝手に通常インストールを試みて「整合性を確認できなかったためインストールできません」と弾かれる。
