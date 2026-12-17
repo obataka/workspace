@@ -2,9 +2,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import http from "node:http";
-import { readCredentials, waitForCallback } from "../auth.mjs";
+import net from "node:net";
+import { readCredentials, waitForCallback, listenTarget } from "../auth.mjs";
 
-/** 待ち受けを始めるまで待ってから、そのポートの path へ GET し、ステータスコードを返す。 */
+/** waitForCallback を始め、結果の Promise（done）と、待ち受けたポートの path へ GET してステータスコードを返す request を返す。 */
 function start(opts) {
   let request;
   const listening = new Promise((r) => { opts.onListening = r; });
@@ -71,4 +72,46 @@ test("INV-SP-05: 資格情報は環境変数から読み、リダイレクト UR
 test("INV-SP-06: クライアント ID か Secret が無ければ認可を始める前に失敗する", () => {
   assert.throws(() => readCredentials({ SPOTIFY_CLIENT_ID: "id" }), /SPOTIFY_CLIENT_SECRET/);
   assert.throws(() => readCredentials({ SPOTIFY_CLIENT_SECRET: "sec" }), /SPOTIFY_CLIENT_ID/);
+});
+
+/** 指定ポートへ接続を試み、接続できたかを返す。 */
+function canConnect(port) {
+  return new Promise((resolve) => {
+    const s = net.connect(port, "127.0.0.1");
+    s.on("connect", () => { s.destroy(); resolve(true); });
+    s.on("error", () => resolve(false));
+  });
+}
+
+test("INV-SP-07: 終わったらサーバーを閉じ、同じポートへ接続できなくなる", { timeout: 2000 }, async () => {
+  let port;
+  const done = waitForCallback({ port: 0, state: "s2", onCode: async () => {}, onListening: (p) => { port = p; } });
+  while (port === undefined) await new Promise((r) => setTimeout(r, 5));
+  assert.equal(await canConnect(port), true);
+  await new Promise((r) => http.get({ host: "127.0.0.1", port, path: "/callback?code=x&state=s2", agent: false }, (res) => { res.resume(); r(); }));
+  await done;
+  assert.equal(await canConnect(port), false);
+});
+
+test("INV-SP-08: 上書きしたパスのコールバックを受け取り、それ以外のパスは 404", { timeout: 2000 }, async () => {
+  const codes = [];
+  const { done, request } = start({ state: "s1", path: "/cb", onCode: async (c) => { codes.push(c); } });
+  assert.equal(await request("/callback?code=abc&state=s1"), 404);
+  assert.equal(await request("/cb?code=abc&state=s1"), 200);
+  await done;
+  assert.deepEqual(codes, ["abc"]);
+});
+
+test("INV-SP-09: リダイレクト URI からホスト・ポート・パスを取り出す（ポート省略は 80）", () => {
+  assert.deepEqual(listenTarget("http://127.0.0.1:4000/cb"), { host: "127.0.0.1", port: 4000, path: "/cb" });
+  assert.equal(listenTarget("http://127.0.0.1/cb").port, 80);
+});
+
+test("INV-SP-10: 待ち受けに失敗（ポート使用中）したら reject する", { timeout: 2000 }, async () => {
+  const blocker = net.createServer().listen(0, "127.0.0.1");
+  await new Promise((r) => blocker.on("listening", r));
+  const { port } = blocker.address();
+  try {
+    await assert.rejects(waitForCallback({ state: "s", port, onCode: async () => {} }), /EADDRINUSE/);
+  } finally { blocker.close(); }
 });

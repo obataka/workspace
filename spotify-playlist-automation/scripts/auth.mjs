@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import fs from "fs/promises";
+import { realpathSync } from "fs";
 import path from "path";
 import os from "os";
 import crypto from "crypto";
@@ -27,6 +28,8 @@ const SCOPES = [
  * @param {object} opts
  * @param {string} opts.state 認可リクエストに付けた state。一致しないコールバックは即座に失敗にする
  * @param {number} opts.port 待ち受けるポート（0 なら空いているポート）
+ * @param {string} [opts.path] コールバックのパス（pathname の完全一致。既定 /callback）
+ * @param {string} [opts.host] 待ち受けるホスト（既定 127.0.0.1）
  * @param {(code: string) => Promise<void>} opts.onCode 認可コードを受け取る処理。投げた例外は失敗として返す
  * @param {number} [opts.timeoutMs] コールバックを待つ上限
  * @param {(port: number) => void} [opts.onListening] 待ち受けを始めたときに実際のポートで呼ばれる
@@ -34,14 +37,14 @@ const SCOPES = [
  * @param {typeof clearTimeout} [opts.clearTimer] 同上
  * @returns {Promise<void>} onCode が成功したら解決し、それ以外は reject する
  */
-export function waitForCallback({ state, port, onCode, timeoutMs = TIMEOUT_MS, onListening, setTimer = setTimeout, clearTimer = clearTimeout }) {
+export function waitForCallback({ state, port, path: cbPath = "/callback", host = "127.0.0.1", onCode, timeoutMs = TIMEOUT_MS, onListening, setTimer = setTimeout, clearTimer = clearTimeout }) {
   return new Promise((resolve, reject) => {
     let timer;
     const server = http.createServer(async (req, res) => {
-      if (!req.url?.startsWith("/callback")) {
+      const url = new URL(req.url ?? "/", "http://127.0.0.1");
+      if (url.pathname !== cbPath) {
         res.writeHead(404); res.end(); return;
       }
-      const url = new URL(req.url, "http://127.0.0.1");
       if (url.searchParams.get("state") !== state) {
         res.writeHead(400); res.end("State mismatch");
         finish(new Error("State mismatch"));
@@ -66,7 +69,8 @@ export function waitForCallback({ state, port, onCode, timeoutMs = TIMEOUT_MS, o
       if (error) reject(error); else resolve();
     }
 
-    server.listen(port, "127.0.0.1", () => onListening?.(server.address().port));
+    server.on("error", (e) => finish(e));
+    server.listen(port, host, () => onListening?.(server.address().port));
     timer = setTimer(() => finish(new Error("タイムアウト")), timeoutMs);
   });
 }
@@ -117,6 +121,16 @@ export function readCredentials(env) {
 }
 
 /**
+ * リダイレクト URI を待ち受け設定（host / port / path）に分解する。ポート省略時は http の 80。
+ * @param {string} redirectUri
+ * @returns {{host: string, port: number, path: string}}
+ */
+export function listenTarget(redirectUri) {
+  const u = new URL(redirectUri);
+  return { host: u.hostname, port: u.port ? Number(u.port) : 80, path: u.pathname };
+}
+
+/**
  * 環境変数の資格情報で、ブラウザから Spotify の認可を行ってトークンを保存する。
  */
 async function main() {
@@ -129,12 +143,13 @@ async function main() {
     `&scope=${encodeURIComponent(SCOPES)}&state=${state}`;
 
   console.log("\n以下のURLをブラウザで開いて Spotify にログインしてください:\n");
+  console.log("（secret-run が client_id を *** に伏せるため、URL が *** になる場合は自動で開くブラウザを使ってください）");
   console.log(authUrl);
   console.log("\nブラウザで認証後、自動的にトークンが保存されます...\n");
 
   await waitForCallback({
     state,
-    port: Number(new URL(creds.redirectUri).port),
+    ...listenTarget(creds.redirectUri),
     onCode: (code) => exchangeAndSave(code, creds),
     onListening: (port) => {
       console.log(`コールバック待機中 (http://127.0.0.1:${port})...`);
@@ -145,6 +160,6 @@ async function main() {
 }
 
 // Run only when executed directly, so tests can import waitForCallback without starting a login.
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) {
   main().catch((e) => { console.error(e.message); process.exit(1); });
 }

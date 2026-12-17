@@ -49,7 +49,7 @@ pip install ytmusicapi              # YouTube Music へ追加する場合
 
 ### Spotify
 
-Node.js 18 以上が要ります（`auth.mjs` が組み込みの `fetch` を使うため）。
+Node.js 18 以上が要ります（`auth.mjs` が組み込みの `fetch` を使うため）。テスト（`.claude/verify.sh`）には Node 22 以上が要ります。認可 URL の `client_id` は secret-run により `***` と表示されますが、ブラウザは自動で開きます。
 
 1. Spotify Developer Dashboard でアプリを作り、Redirect URI に `http://127.0.0.1:3000/callback` を登録します。
 2. クライアント ID と Secret を Mac のキーチェーンに登録します。値が会話や履歴に残らないよう、**自分のターミナルで**1回ずつ実行してください（入力は表示されません）。
