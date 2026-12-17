@@ -20,6 +20,7 @@ ENV_FILE = PROJECT_DIR / ".env"
 TOKENS_FILE = Path.home() / ".spotify-mcp" / "tokens.json"
 
 SPOTIFY_TOKEN_URL = "https://accounts.spotify.com/api/token"
+DEFAULT_PLAYLIST_NAME = "From Guitar Magazine"
 
 
 def load_env(path: Path) -> dict[str, str]:
@@ -202,7 +203,7 @@ def main() -> None:
 
     :raises SystemExit: 必要なファイルが存在しない場合や処理失敗時
     """
-    playlist_name = sys.argv[1] if len(sys.argv) > 1 else "From Guitar Magazine"
+    playlist_name = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_PLAYLIST_NAME
 
     if not OUTPUT_CSV.exists():
         print(f"エラー: CSVファイルが見つかりません: {OUTPUT_CSV}")

@@ -19,7 +19,7 @@
 | `/add-playlist-from-csv` | `[プレイリスト名]` | `output/playlist.csv` のアルバムをプレイリストへ追加する |
 | `/add-playlist-from-input` | `[プレイリスト名]` | 上の2つを続けて行う（画像 → CSV → プレイリスト） |
 
-- プレイリスト名を省略したときの既定は、Spotify では `From Guitar Magazine` です。YouTube Music（`--youtube`）の既定は、実装の綴りどおり現状 `From Guiter Magazine` です。
+- プレイリスト名を省略したときの既定は `From Guitar Magazine` です（Spotify・YouTube Music 共通）。
 - `/magazine-to-csv` は、誌面上端の雑誌名を `config/magazine_playlists.json` で引いてプレイリスト名を決めます（例: 「ギター・マガジン」→ `Guitar Magazine`）。対応表に無い雑誌は推測せず確認を求めます。
 
 ## スクリプト（`scripts/`）

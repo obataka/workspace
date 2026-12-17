@@ -14,6 +14,8 @@ SCRIPT_DIR = Path(__file__).parent
 PROJECT_DIR = SCRIPT_DIR.parent
 OUTPUT_CSV = PROJECT_DIR / "output" / "playlist.csv"
 BROWSER_JSON = PROJECT_DIR / "browser.json"
+# Same default as create_spotify_playlist.py, so omitting the name targets the same playlist on either service.
+DEFAULT_PLAYLIST_NAME = "From Guitar Magazine"
 
 
 def load_pairs(csv_path: Path) -> list[tuple[str, str]]:
@@ -58,7 +60,12 @@ def search_album_tracks(yt: YTMusic, artist: str, album: str) -> list[str]:
 
 
 def main():
-    playlist_name = sys.argv[1] if len(sys.argv) > 1 else "From Guiter Magazine"
+    """
+    CSV を読み込み、YouTube Music の既存プレイリストにアルバムのトラックを追加する。
+
+    :raises SystemExit: 認証ファイル・CSV・プレイリストが見つからない場合
+    """
+    playlist_name = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_PLAYLIST_NAME
 
     if not BROWSER_JSON.exists():
         print(f"エラー: 認証ファイルが見つかりません: {BROWSER_JSON}")
