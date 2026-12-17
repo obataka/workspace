@@ -8,6 +8,7 @@ import csv
 import sys
 from pathlib import Path
 
+from playlist_defaults import DEFAULT_PLAYLIST_NAME  # shared with create_spotify_playlist.py
 from ytmusicapi import YTMusic
 
 SCRIPT_DIR = Path(__file__).parent
@@ -58,7 +59,12 @@ def search_album_tracks(yt: YTMusic, artist: str, album: str) -> list[str]:
 
 
 def main():
-    playlist_name = sys.argv[1] if len(sys.argv) > 1 else "From Guiter Magazine"
+    """
+    CSV を読み込み、YouTube Music の既存プレイリストにアルバムのトラックを追加する。
+
+    :raises SystemExit: 認証ファイル・CSV・プレイリストが見つからない場合
+    """
+    playlist_name = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_PLAYLIST_NAME
 
     if not BROWSER_JSON.exists():
         print(f"エラー: 認証ファイルが見つかりません: {BROWSER_JSON}")

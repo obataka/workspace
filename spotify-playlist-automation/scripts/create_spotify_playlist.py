@@ -1,42 +1,44 @@
 #!/usr/bin/env python3
 """
 Read artist/album pairs from output/playlist.csv and create a new Spotify playlist.
-Requires Spotify OAuth tokens in ~/.spotify-mcp/tokens.json and .env credentials.
+Requires Spotify OAuth tokens in ~/.spotify-mcp/tokens.json. The client credentials come from the
+environment (run through scripts/with-secrets.sh), and are needed only to refresh an expiring token.
 """
 
 import csv
 import json
+import os
 import sys
 import time
 from pathlib import Path
 
 import requests
 import spotipy
+from playlist_defaults import DEFAULT_PLAYLIST_NAME  # shared with create_playlist.py
 
 SCRIPT_DIR = Path(__file__).parent
 PROJECT_DIR = SCRIPT_DIR.parent
 OUTPUT_CSV = PROJECT_DIR / "output" / "playlist.csv"
-ENV_FILE = PROJECT_DIR / ".env"
 TOKENS_FILE = Path.home() / ".spotify-mcp" / "tokens.json"
 
 SPOTIFY_TOKEN_URL = "https://accounts.spotify.com/api/token"
 
 
-def load_env(path: Path) -> dict[str, str]:
+def load_client_credentials(environ=os.environ) -> tuple[str, str]:
     """
-    .env ファイルを読み込んで辞書を返す。
+    環境変数から Spotify のクライアント ID と Secret を読む。
 
-    :param path: .env ファイルのパス
-    :returns: キーと値の辞書
+    :param environ: 環境変数（テストで差し替えるための引数）
+    :returns: (client_id, client_secret)
+    :raises SystemExit: どちらかが無い場合
     """
-    env: dict[str, str] = {}
-    with open(path) as f:
-        for line in f:
-            line = line.strip()
-            if line and not line.startswith("#") and "=" in line:
-                key, _, val = line.partition("=")
-                env[key.strip()] = val.strip()
-    return env
+    client_id = environ.get("SPOTIFY_CLIENT_ID", "")
+    client_secret = environ.get("SPOTIFY_CLIENT_SECRET", "")
+    if not client_id or not client_secret:
+        print("エラー: 環境変数 SPOTIFY_CLIENT_ID / SPOTIFY_CLIENT_SECRET がありません")
+        print("scripts/with-secrets.sh 経由で実行してください（例: scripts/with-secrets.sh python3 scripts/run.py --playlist-only）")
+        sys.exit(1)
+    return client_id, client_secret
 
 
 def load_tokens() -> dict:
@@ -108,12 +110,7 @@ def get_spotify_client() -> spotipy.Spotify:
     tokens = load_tokens()
     five_min_ms = 5 * 60 * 1000
     if tokens.get("expiresAt", 0) < time.time() * 1000 + five_min_ms:
-        env = load_env(ENV_FILE)
-        client_id = env.get("SPOTIFY_CLIENT_ID", "")
-        client_secret = env.get("SPOTIFY_CLIENT_SECRET", "")
-        if not client_id or not client_secret:
-            print("エラー: .env に SPOTIFY_CLIENT_ID / SPOTIFY_CLIENT_SECRET が設定されていません")
-            sys.exit(1)
+        client_id, client_secret = load_client_credentials()
         tokens = refresh_token(tokens, client_id, client_secret)
     return spotipy.Spotify(auth=tokens["accessToken"])
 
@@ -202,7 +199,7 @@ def main() -> None:
 
     :raises SystemExit: 必要なファイルが存在しない場合や処理失敗時
     """
-    playlist_name = sys.argv[1] if len(sys.argv) > 1 else "From Guitar Magazine"
+    playlist_name = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_PLAYLIST_NAME
 
     if not OUTPUT_CSV.exists():
         print(f"エラー: CSVファイルが見つかりません: {OUTPUT_CSV}")

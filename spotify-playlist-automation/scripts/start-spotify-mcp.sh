@@ -1,14 +1,7 @@
-#!/bin/bash
+#!/bin/sh
+# Start the Spotify MCP server with the client credentials from the keychain (see with-secrets.sh).
+# SPOTIFY_REDIRECT_URI is not a secret; it used to come from .env, so keep passing the same default.
+set -eu
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-ENV_FILE="$SCRIPT_DIR/../.env"
-
-if [ ! -f "$ENV_FILE" ]; then
-  echo "ERROR: .env file not found at $ENV_FILE" >&2
-  exit 1
-fi
-
-set -a
-source "$ENV_FILE"
-set +a
-
-exec npx @darrenjaws/spotify-mcp
+export SPOTIFY_REDIRECT_URI="${SPOTIFY_REDIRECT_URI:-http://127.0.0.1:3000/callback}"
+exec "$SCRIPT_DIR/with-secrets.sh" npx @darrenjaws/spotify-mcp
